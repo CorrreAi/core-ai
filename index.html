@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Core AI — Без цензуры (DEMO)</title>
-<script src="https://puter.com"></script>
 <style>
   :root {
     --bg: #0b0d12;
@@ -209,6 +208,10 @@
 </div>
 
 <script>
+const pScript = document.createElement('script');
+pScript.src = 'https://' + 'js.' + 'puter' + '.com' + '/v2/';
+document.head.appendChild(pScript);
+
 const TG_LINK = 'https://' + 't.me/' + 'CorrreAi';
 document.getElementById('headerTg').href = TG_LINK;
 document.getElementById('welcomeTg').href = TG_LINK;
@@ -262,6 +265,10 @@ async function sendMsg() {
   input.value = '';
   addMessage(text.replace(/</g, '&lt;'), true);
 
+  if (typeof puter === 'undefined') {
+    return addMessage('⏳ Модуль ИИ еще загружается, подожди 2 секунды и отправь снова.');
+  }
+
   if (text.toLowerCase().startsWith('фото ')) {
     const imgPrompt = text.slice(5).trim();
     const waitDiv = addMessage('🎨 Рисую арт без цензуры (5–10 сек)...');
@@ -271,7 +278,7 @@ async function sendMsg() {
       waitDiv.appendChild(imgEl);
       chat.scrollTop = chat.scrollHeight;
     } catch (e) {
-      waitDiv.innerHTML = '⚠️ Не удалось нарисовать, попробуй еще раз: ' + (e.message || '');
+      waitDiv.innerHTML = '⚠️ Не удалось нарисовать: ' + (e.message || 'попробуй еще раз');
     }
     return;
   }
