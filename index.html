@@ -83,8 +83,30 @@
 </div>
 
 <div class="input-area">
-  <input id="prompt" type="text" placeholder="Напиши вопрос или «фото ...»" onkeydown="if(event.key==='Enter') sendMsg()">
+  <input id="prompt" type="text" placeholder="Сообщение (5 ⚡) или «фото ...» (15 ⚡)" onkeydown="if(event.key==='Enter') sendMsg()">
   <button class="send" id="sendBtn" onclick="sendMsg()">➤</button>
+</div>
+
+<div class="modal-bg" id="niceAlertModal" onclick="if(event.target===this) closeModal('niceAlertModal')">
+  <div class="modal" style="border-color: var(--gold); box-shadow: 0 0 25px rgba(245,158,11,0.25);">
+    <h3 id="niceAlertTitle" style="color:#fcd34d; font-size:19px;">✨ Готово!</h3>
+    <p id="niceAlertText" style="color:#f3f4f6; font-size:14px;"></p>
+    <button class="cta" onclick="closeModal('niceAlertModal')">Отлично!</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="shopModal" onclick="if(event.target===this) closeModal('shopModal')">
+  <div class="modal">
+    <h3 style="color:#fcd34d;">💎 Магазин Энергии и VIP</h3>
+    <p>👑 Владельцам VIP-статуса — постоянная скидка 25% на все паки! После нажатия укажи свой @юзернейм — пришлём СБП и промокод.</p>
+    <button class="cta" onclick="buyPack('🎒 Пак «Бомж-старт» (раз в мес.): 65 ⚡ за 50 ₽')">🎒 Пак «Бомж-старт» — 65 ⚡ (50 ₽ • раз в мес.)</button>
+    <button class="cta" onclick="buyPack('⚡ Пак «Ночной чилл»: 160 ⚡ за 99 ₽')">⚡ Пак «Ночной чилл» — 160 ⚡ (99 ₽)</button>
+    <button class="cta" onclick="buyPack('🚀 Пак «Дерзкий Про»: 350 ⚡ + доступ к V1 Pro за 179 ₽')">🚀 Пак «Дерзкий Про» — 350 ⚡ + V1 Pro (179 ₽)</button>
+    <button class="cta" onclick="buyPack('🔥 Пак «Имба Ультра»: 800 ⚡ + V1 Pro и V1 Ultra за 299 ₽')">🔥 Пак «Имба Ультра» — 800 ⚡ + V1 Pro & Ultra (299 ₽)</button>
+    <button class="cta" onclick="buyPack('💎 Пак «Магнат»: 1800 ⚡ + V1 Pro и V1 Ultra за 499 ₽')">💎 Пак «Магнат» — 1800 ⚡ + Все модели (499 ₽)</button>
+    <button class="cta" style="background:linear-gradient(135deg,#d97706,#f59e0b);color:#000;" onclick="buyPack('👑 VIP на 30 дней (скидка 25% на все паки + V1 Ultra) за 199 ₽')">👑 VIP на 30 дней — скидка 25% на паки (199 ₽)</button>
+    <button class="close" onclick="closeModal('shopModal')">Закрыть</button>
+  </div>
 </div>
 
 <div class="modal-bg" id="vipModal" onclick="if(event.target===this) closeModal('vipModal')">
@@ -136,14 +158,16 @@
 
 <div class="modal-bg" id="shopModal" onclick="if(event.target===this) closeModal('shopModal')">
   <div class="modal">
-    <h3 style="color:#fcd34d;">💎 Магазин Энергии и VIP</h3>
-    <p>Оплата рублями по СБП / карте РФ. После нажатия укажи свой @юзернейм в заявке — мы пришлём реквизиты и одноразовый промокод!</p>
-    <button class="cta" onclick="buyPack('Пак Старт: 150 ⚡ за 149 ₽')">⚡ Пак «Старт» — 150 ⚡ (149 ₽)</button>
-    <button class="cta" onclick="buyPack('Пак Профи: 500 ⚡ за 349 ₽')">⚡ Пак «Профи» — 500 ⚡ (349 ₽)</button>
-    <button class="cta" style="background:linear-gradient(135deg,#d97706,#f59e0b);color:#000;" onclick="buyPack('👑 VIP на 30 дней + 150 ⚡ за 499 ₽')">👑 VIP на 30 дней + 150 ⚡ (499 ₽)</button>
+    <h3 style="color:#fcd34d;">💎 Магазин пакетов и VIP</h3>
+    <p>👑 Владельцам VIP-статуса — скидка 25% на все пакеты! После выбора укажи свой @юзернейм — пришлём реквизиты СБП и одноразовый промокод.</p>
+    <button class="cta" onclick="buyPack('Пак «Мини» (раз в месяц): 60 ⚡ за 50 ₽')">⚡ Пак «Мини» — 60 ⚡ (50 ₽ • раз в мес.)</button>
+    <button class="cta" onclick="buyPack('Пак «Стандарт + V1 Pro»: 200 ⚡ за 149 ₽')">🚀 Пак «Стандарт» — 200 ⚡ + V1 Pro (149 ₽)</button>
+    <button class="cta" onclick="buyPack('Пак «Ультра + V1 Pro + V1 Ultra»: 600 ⚡ за 349 ₽')">🔥 Пак «Ультра» — 600 ⚡ + V1 Pro & Ultra (349 ₽)</button>
+    <button class="cta" style="background:linear-gradient(135deg,#d97706,#f59e0b);color:#000;" onclick="buyPack('👑 VIP на 30 дней (скидка 25% на все паки) за 199 ₽')">👑 VIP на 30 дней — скидка 25% на паки (199 ₽)</button>
     <button class="close" onclick="closeModal('shopModal')">Закрыть</button>
   </div>
 </div>
+
 
 <script>
 const API_KEY = 'sk-or-vis-19ab37-7b5579894e999b56cf4a06a0a3e9c2fbdc003c1454077cd0346db9ba79f82a38';
