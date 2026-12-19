@@ -155,19 +155,7 @@
     <button class="close" onclick="closeModal('dailyModal')">Закрыть</button>
   </div>
 </div>
-
-<div class="modal-bg" id="shopModal" onclick="if(event.target===this) closeModal('shopModal')">
-  <div class="modal">
-    <h3 style="color:#fcd34d;">💎 Магазин пакетов и VIP</h3>
-    <p>👑 Владельцам VIP-статуса — скидка 25% на все пакеты! После выбора укажи свой @юзернейм — пришлём реквизиты СБП и одноразовый промокод.</p>
-    <button class="cta" onclick="buyPack('Пак «Мини» (раз в месяц): 60 ⚡ за 50 ₽')">⚡ Пак «Мини» — 60 ⚡ (50 ₽ • раз в мес.)</button>
-    <button class="cta" onclick="buyPack('Пак «Стандарт + V1 Pro»: 200 ⚡ за 149 ₽')">🚀 Пак «Стандарт» — 200 ⚡ + V1 Pro (149 ₽)</button>
-    <button class="cta" onclick="buyPack('Пак «Ультра + V1 Pro + V1 Ultra»: 600 ⚡ за 349 ₽')">🔥 Пак «Ультра» — 600 ⚡ + V1 Pro & Ultra (349 ₽)</button>
-    <button class="cta" style="background:linear-gradient(135deg,#d97706,#f59e0b);color:#000;" onclick="buyPack('👑 VIP на 30 дней (скидка 25% на все паки) за 199 ₽')">👑 VIP на 30 дней — скидка 25% на паки (199 ₽)</button>
-    <button class="close" onclick="closeModal('shopModal')">Закрыть</button>
-  </div>
-</div>
-
+  
 
 <script>
 const API_KEY = 'sk-or-vis-19ab37-7b5579894e999b56cf4a06a0a3e9c2fbdc003c1454077cd0346db9ba79f82a38';
@@ -175,6 +163,13 @@ const ADMIN_PASS = '436829';
 const BOT_TOKEN = '8765458656:AAGs1c-hC-H49-P-bS4B0G2bS5uN6H_i9d8';
 const ADMIN_TG_ID = '6113065427';
 const PROTO = location.protocol + '//';
+  window.alert = function(msg) {
+  const isErr = String(msg).startsWith('❌') || String(msg).startsWith('⚠️') || String(msg).startsWith('⏳');
+  document.getElementById('niceAlertTitle').textContent = isErr ? '⚠️ Внимание' : '✨ Core AI';
+  document.getElementById('niceAlertText').textContent = msg;
+  openModal('niceAlertModal');
+};
+
 
 const TG_LINK = PROTO + 't.me/CorrreAi';
 document.getElementById('headerTg').href = TG_LINK;
