@@ -62,10 +62,13 @@
 
 <div class="features">
   <div class="chip" onclick="fillPhoto()">🎨 Фото Flux</div>
-  <div class="chip gold" onclick="openModal('vipModal')">🎁 VIP за комменты</div>
+  <div class="chip gold" onclick="openModal('dailyModal')">🎁 Ежедневка +15 ⚡</div>
+  <div class="chip gold" onclick="openModal('shopModal')">💎 Магазин</div>
+  <div class="chip" onclick="openModal('vipModal')">🔥 VIP за ТТ</div>
   <div class="chip" onclick="openModal('promoModal')">🎟 Промокод</div>
   <div class="chip" onclick="openModal('supportModal')">💬 Поддержка</div>
 </div>
+
 
 <div id="chat">
   <div class="msg bot">🔥 Добро пожаловать в Core AI!
@@ -121,6 +124,27 @@
 <div class="modal-bg" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')">
   <div class="modal" style="border-color: var(--gold);" id="adminBody"></div>
 </div>
+  <div class="modal-bg" id="dailyModal" onclick="if(event.target===this) closeModal('dailyModal')">
+  <div class="modal">
+    <h3 style="color:#fcd34d;">🎁 Ежедневный бонус +15 ⚡</h3>
+    <p>Подпишись на наш Telegram-канал @CorrreAi и забирай +15 ⚡ каждые 24 часа на бесплатные запросы и фото!</p>
+    <a class="cta" href="https://t.me" target="_blank" style="background:#1f2937;">1. Подписаться на @CorrreAi</a>
+    <button class="cta" onclick="claimDaily()">2. Я подписался — забрать +15 ⚡</button>
+    <button class="close" onclick="closeModal('dailyModal')">Закрыть</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="shopModal" onclick="if(event.target===this) closeModal('shopModal')">
+  <div class="modal">
+    <h3 style="color:#fcd34d;">💎 Магазин Энергии и VIP</h3>
+    <p>Оплата рублями по СБП / карте РФ. После нажатия укажи свой @юзернейм в заявке — мы пришлём реквизиты и одноразовый промокод!</p>
+    <button class="cta" onclick="buyPack('Пак Старт: 150 ⚡ за 149 ₽')">⚡ Пак «Старт» — 150 ⚡ (149 ₽)</button>
+    <button class="cta" onclick="buyPack('Пак Профи: 500 ⚡ за 349 ₽')">⚡ Пак «Профи» — 500 ⚡ (349 ₽)</button>
+    <button class="cta" style="background:linear-gradient(135deg,#d97706,#f59e0b);color:#000;" onclick="buyPack('👑 VIP на 30 дней + 150 ⚡ за 499 ₽')">👑 VIP на 30 дней + 150 ⚡ (499 ₽)</button>
+    <button class="close" onclick="closeModal('shopModal')">Закрыть</button>
+  </div>
+</div>
+
 <script>
 const API_KEY = 'sk-or-vis-19ab37-7b5579894e999b56cf4a06a0a3e9c2fbdc003c1454077cd0346db9ba79f82a38';
 const ADMIN_PASS = '436829';
@@ -196,6 +220,27 @@ function updateUI() {
   document.getElementById('btn-ultra').textContent = isVip ? '⚡ V1 Ultra' : '🔒 V1 Ultra';
 }
 updateUI();
+  function claimDaily() {
+  const last = parseInt(localStorage.getItem('core_daily_ts') || '0');
+  const now = Date.now();
+  if (now - last < 86400000) {
+    const hrs = Math.ceil((86400000 - (now - last)) / 3600000);
+    return alert('⏳ Бонус уже получен! Следующий через ' + hrs + ' ч.');
+  }
+  localStorage.setItem('core_daily_ts', String(now));
+  energy += 15;
+  localStorage.setItem('core_energy', energy);
+  updateUI();
+  closeModal('dailyModal');
+  alert('🎉 Начислено +15 ⚡ за подписку на @CorrreAi!');
+}
+
+function buyPack(packName) {
+  closeModal('shopModal');
+  document.getElementById('supText').value = 'Хочу купить: ' + packName;
+  openModal('supportModal');
+}
+
 
 function openModal(id) {
   if (id === 'adminModal') renderAdmin();
