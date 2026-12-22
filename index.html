@@ -322,10 +322,10 @@ function setWall(w) {
   localStorage.setItem('c_wall', w);
   ['dark','cyber','forest','meimei'].forEach(id => document.getElementById('w-' + id).classList.toggle('active', id === w));
   const b = document.body;
-  if (w === 'cyber') b.style.backgroundImage = 'linear-gradient(rgba(8,9,13,0.68),rgba(8,9,13,0.78)),url("https://pexels.com")';
-  else if (w === 'forest') b.style.backgroundImage = 'linear-gradient(rgba(8,9,13,0.65),rgba(8,9,13,0.78)),url("https://pexels.com")';
-  else if (w === 'meimei') b.style.backgroundImage = 'linear-gradient(rgba(8,9,13,0.62),rgba(8,9,13,0.78)),url("https://pexels.com")';
-  else b.style.backgroundImage = 'radial-gradient(circle at top, #151926, #08090d)';
+  if (w === 'cyber') b.style.backgroundImage = 'linear-gradient(rgba(8,9,13,0.62),rgba(8,9,13,0.75)),url("https://unsplash.com")';
+  else if (w === 'forest') b.style.backgroundImage = 'linear-gradient(rgba(8,9,13,0.58),rgba(8,9,13,0.75)),url("https://unsplash.com")';
+  else if (w === 'meimei') b.style.backgroundImage = 'linear-gradient(rgba(8,9,13,0.55),rgba(8,9,13,0.75)),url("https://unsplash.com")';
+  else b.style.backgroundImage = 'radial-gradient(circle at top, #181d2c, #08090d)';
 }
 setWall(localStorage.getItem('c_wall') || 'dark');
 
@@ -334,22 +334,23 @@ function toggleMusic() {
   const btn = document.getElementById('musicBtn');
   if (mOn) { clearInterval(atmr); if (actx) actx.close(); mOn = false; btn.style.color = ''; return; }
   actx = new (window.AudioContext || window.webkitAudioContext)();
-  const chords = [[174.61,220.00,261.63],[164.81,196.00,246.94],[146.83,174.61,220.00],[130.81,164.81,196.00]];
+  const melody = [329.63, 293.66, 220.00, 196.00, 220.00, 293.66, 329.63, 392.00, 329.63, 293.66, 220.00, 164.81];
   let step = 0;
-  function playChord() {
+  function playC418() {
     if (!actx) return;
-    chords[step % chords.length].forEach(freq => {
-      const o = actx.createOscillator(), g = actx.createGain();
-      o.type = 'triangle'; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.001, actx.currentTime);
-      g.gain.linearRampToValueAtTime(0.022, actx.currentTime + 0.3);
-      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 2.1);
-      o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 2.2);
-    });
+    const freq = melody[step % melody.length];
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.001, actx.currentTime);
+    g.gain.linearRampToValueAtTime(0.07, actx.currentTime + 0.12);
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 3.2);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + 3.3);
     step++;
   }
-  playChord(); atmr = setInterval(playChord, 2200); mOn = true; btn.style.color = '#6ee7b7';
+  playC418(); atmr = setInterval(playC418, 1750); mOn = true; btn.style.color = '#6ee7b7';
 }
+
 function uniqueChatName(rawName) {
   const base = (rawName || 'Новый чат').trim();
   const exists = sessions.map(s => s.title);
