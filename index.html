@@ -5,136 +5,163 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Core AI</title>
 <style>
-  :root { --bg:#090b10; --card:rgba(19,23,34,0.93); --card2:#191f2e; --border:#262e42; --accent:#7c3aed; --text:#f3f4f6; --muted:#9ca3af; --gold:#f59e0b; --cyan:#06b6d4; }
+  :root { --bg:#0d0f14; --surface:#171a21; --surface2:#212530; --border:#2b303d; --accent:#10a37f; --purple:#7c3aed; --text:#ececf1; --muted:#8e8ea0; --gold:#f59e0b; }
   * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
   body { background:var(--bg); color:var(--text); display:flex; flex-direction:column; height:100dvh; overflow:hidden; background-size:cover; background-position:center; }
-  header { background:rgba(13,16,23,0.95); border-bottom:1px solid var(--border); padding:10px 12px; display:flex; align-items:center; justify-content:space-between; }
-  .logo { font-weight:800; font-size:16px; display:flex; align-items:center; gap:6px; }
-  .badge { background:rgba(124,58,237,0.25); color:#c4b5fd; border:1px solid var(--accent); padding:2px 7px; border-radius:8px; font-size:10px; font-weight:800; }
-  .badge.vip { background:rgba(245,158,11,0.25); color:#fcd34d; border-color:var(--gold); }
-  .badge.founder { background:rgba(6,182,212,0.25); color:#67e8f9; border-color:var(--cyan); }
+
+  header { background:rgba(13,15,20,0.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:10px 14px; display:flex; align-items:center; justify-content:space-between; }
+  .icon-btn { background:var(--surface); border:1px solid var(--border); color:var(--text); width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:15px; cursor:pointer; }
+  .model-picker-btn { background:var(--surface); border:1px solid var(--border); color:var(--text); padding:7px 12px; border-radius:11px; font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px; cursor:pointer; }
   .hdr-right { display:flex; align-items:center; gap:6px; }
-  .pill { background:var(--card2); border:1px solid var(--border); padding:5px 9px; border-radius:9px; font-size:11px; font-weight:800; cursor:pointer; }
+  .energy-pill { background:var(--surface); border:1px solid var(--border); color:#fcd34d; padding:6px 10px; border-radius:10px; font-size:12px; font-weight:800; }
+
   .tab-view { display:none; flex:1; flex-direction:column; overflow:hidden; }
   .tab-view.active { display:flex; }
-  .scroll-page { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:12px; }
-  .chat-top { display:flex; gap:5px; padding:7px 10px; background:rgba(13,16,23,0.9); border-bottom:1px solid var(--border); overflow-x:auto; }
-  .chip { background:var(--card); border:1px solid var(--border); color:var(--muted); padding:6px 8px; border-radius:9px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
-  .chip.active { background:rgba(124,58,237,0.3); border-color:var(--accent); color:#fff; }
-  #chat { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:12px; }
-  .msg { max-width:88%; padding:12px 14px; border-radius:16px; font-size:14px; line-height:1.5; word-wrap:break-word; white-space:pre-wrap; }
-  .msg.bot { background:var(--card); border:1px solid var(--border); align-self:flex-start; }
-  .msg.user { background:var(--accent); color:#fff; align-self:flex-end; }
-  .msg img { width:100%; max-width:300px; border-radius:12px; margin-top:8px; display:block; }
-  .msg audio { width:100%; max-width:270px; margin-top:8px; display:block; }
-  .mini-btn { margin-top:8px; background:rgba(6,182,212,0.2); border:1px solid var(--cyan); color:#67e8f9; padding:5px 10px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer; }
-  .input-wrap { background:rgba(13,16,23,0.96); border-top:1px solid var(--border); padding:8px 10px; display:flex; flex-direction:column; gap:6px; }
-  .tools-row { display:flex; gap:5px; overflow-x:auto; }
-  .tool-toggle { background:var(--card2); border:1px solid var(--border); color:var(--muted); padding:5px 9px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap; }
-  .tool-toggle.on { background:rgba(16,185,129,0.22); border-color:#10b981; color:#6ee7b7; }
-  .input-row { display:flex; gap:6px; align-items:center; }
-  input, textarea { width:100%; background:var(--bg); border:1px solid var(--border); color:#fff; padding:10px 12px; border-radius:11px; font-size:14px; outline:none; }
-  button.send { background:var(--accent); color:#fff; border:none; padding:10px 15px; border-radius:11px; font-weight:700; cursor:pointer; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px; }
+  .scroll-page { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px; }
+
+  #chat { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:14px; }
+  .empty-state { margin:auto; text-align:center; max-width:280px; }
+  .empty-state h2 { font-size:20px; font-weight:800; margin-bottom:6px; }
+  .empty-state p { font-size:13px; color:var(--muted); line-height:1.4; }
+  .msg { max-width:86%; padding:12px 15px; border-radius:18px; font-size:14px; line-height:1.5; word-wrap:break-word; white-space:pre-wrap; }
+  .msg.bot { background:var(--surface); border:1px solid var(--border); align-self:flex-start; border-bottom-left-radius:4px; }
+  .msg.user { background:var(--surface2); border:1px solid #353b4b; align-self:flex-end; border-bottom-right-radius:4px; }
+  .msg img { width:100%; max-width:290px; border-radius:12px; margin-top:8px; display:block; }
+  .msg audio { width:100%; max-width:260px; margin-top:8px; display:block; }
+  .run-btn { margin-top:8px; background:rgba(16,163,127,0.2); border:1px solid var(--accent); color:#6ee7b7; padding:6px 11px; border-radius:9px; font-size:12px; font-weight:700; cursor:pointer; }
+
+  .composer { padding:10px 12px 12px; background:rgba(13,15,20,0.95); border-top:1px solid var(--border); }
+  .active-mode-bar { display:none; gap:6px; margin-bottom:8px; flex-wrap:wrap; }
+  .mode-badge { background:rgba(16,163,127,0.18); border:1px solid var(--accent); color:#6ee7b7; padding:4px 10px; border-radius:8px; font-size:11px; font-weight:700; display:flex; align-items:center; gap:6px; }
+  .pill-box { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:6px 8px; display:flex; align-items:center; gap:6px; }
+  .plus-btn { background:var(--surface2); border:none; color:var(--text); width:32px; height:32px; border-radius:50%; font-size:18px; font-weight:600; cursor:pointer; flex-shrink:0; }
+  .pill-box input { flex:1; background:transparent; border:none; color:var(--text); font-size:14px; outline:none; padding:4px; }
+  .send-btn { background:#fff; color:#000; border:none; width:32px; height:32px; border-radius:50%; font-size:14px; font-weight:900; cursor:pointer; flex-shrink:0; }
+
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:15px; }
   .card.gold { border-color:var(--gold); }
-  .card.founder { border-color:var(--cyan); }
-  .card h3 { font-size:15px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; }
+  .card.cyan { border-color:#06b6d4; }
+  .card h3 { font-size:15px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:center; }
   .card p { font-size:13px; color:var(--muted); line-height:1.4; margin-bottom:10px; }
-  .price-tag { background:rgba(124,58,237,0.28); color:#ddd6fe; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:800; }
-  .btn { display:block; width:100%; background:linear-gradient(135deg,#2563eb,#7c3aed); color:#fff; border:none; padding:10px; border-radius:11px; font-weight:700; font-size:13px; cursor:pointer; text-align:center; text-decoration:none; }
-  .btn.gold { background:linear-gradient(135deg,#d97706,#f59e0b); color:#000; }
-  .btn.cyan { background:linear-gradient(135deg,#0891b2,#06b6d4); color:#000; }
-  .btn.dark { background:var(--card2); border:1px solid var(--border); color:var(--text); }
+  .tag { background:var(--surface2); color:#d1d5db; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:700; }
+  .btn { display:block; width:100%; background:#fff; color:#000; border:none; padding:10px; border-radius:11px; font-weight:700; font-size:13px; cursor:pointer; text-align:center; text-decoration:none; }
+  .btn.dark { background:var(--surface2); border:1px solid var(--border); color:var(--text); }
+  .btn.gold { background:var(--gold); color:#000; }
+  .btn.cyan { background:#06b6d4; color:#000; }
+  input.field, textarea.field { width:100%; background:var(--bg); border:1px solid var(--border); color:#fff; padding:10px 12px; border-radius:11px; font-size:14px; outline:none; margin-bottom:8px; }
+
+  .sheet-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:200; align-items:flex-end; justify-content:center; }
+  .sheet-bg.open { display:flex; }
+  .sheet { background:var(--surface); border-top:1px solid var(--border); border-radius:20px 20px 0 0; width:100%; max-width:500px; max-height:80dvh; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:8px; }
+  .sheet-item { background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:12px; border-radius:12px; text-align:left; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+  .sheet-item.active { border-color:var(--accent); }
+
   .wall-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
-  .wall-item { border:2px solid var(--border); border-radius:11px; padding:9px; text-align:center; font-size:12px; font-weight:700; cursor:pointer; background:var(--card2); }
-  .wall-item.active { border-color:var(--gold); color:#fcd34d; }
-  .bottom-nav { display:flex; background:rgba(13,16,23,0.96); border-top:1px solid var(--border); padding:5px 4px; }
-  .nav-item { flex:1; text-align:center; padding:5px 2px; color:var(--muted); font-size:10px; font-weight:700; cursor:pointer; border-radius:10px; }
-  .nav-item.active { color:#fff; background:rgba(124,58,237,0.22); }
-  .nav-icon { font-size:17px; display:block; margin-bottom:2px; }
-  .toast { position:fixed; top:56px; left:50%; transform:translateX(-50%); background:#1e2436; border:1px solid var(--gold); color:#fff; padding:10px 15px; border-radius:12px; font-size:13px; font-weight:600; z-index:300; display:none; max-width:92%; text-align:center; }
-  .overlay-box { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:250; flex-direction:column; padding:14px; }
-  .overlay-box.open { display:flex; }
+  .wall-item { border:1px solid var(--border); border-radius:11px; padding:10px; text-align:center; font-size:12px; font-weight:700; cursor:pointer; background:var(--surface2); }
+  .wall-item.active { border-color:var(--accent); color:#6ee7b7; }
+
+  .bottom-nav { display:flex; background:var(--bg); border-top:1px solid var(--border); padding:6px; }
+  .nav-item { flex:1; text-align:center; padding:5px; color:var(--muted); font-size:10px; font-weight:700; cursor:pointer; border-radius:10px; }
+  .nav-item.active { color:var(--text); background:var(--surface); }
+  .nav-icon { font-size:16px; display:block; margin-bottom:2px; }
+  .toast { position:fixed; top:56px; left:50%; transform:translateX(-50%); background:var(--surface2); border:1px solid var(--border); color:#fff; padding:9px 15px; border-radius:12px; font-size:12px; font-weight:600; z-index:300; display:none; }
 </style>
 </head>
 <body>
 <div class="toast" id="toastBox"></div>
 
-<div class="overlay-box" id="historyOverlay">
-  <div class="card" style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
-    <h3><span>🗂 История диалогов</span> <button class="pill" onclick="closeOverlays()">✕</button></h3>
-    <button class="btn" onclick="createNewChat()" style="margin-bottom:10px;">+ Новый диалог</button>
-    <div id="sessionsList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
+<!-- Выпадающая шторка выбора нейросети (как в ChatGPT) -->
+<div class="sheet-bg" id="modelSheet" onclick="if(event.target===this) closeSheets()">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <b>Выбор модели Core AI</b>
+      <button class="icon-btn" style="width:28px;height:28px;" onclick="closeSheets()">✕</button>
+    </div>
+    <div id="modelsList"></div>
   </div>
 </div>
 
-<div class="overlay-box" id="artifactOverlay">
-  <div class="card" style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
-    <h3><span>🚀 Интерактивный запуск</span> <button class="pill" onclick="closeOverlays()">✕</button></h3>
-    <iframe id="artifactFrame" style="flex:1;width:100%;border:1px solid var(--border);border-radius:12px;background:#0b0f17;"></iframe>
+<!-- Шторка "+" в строке ввода (Фото, Песня, Веб-поиск, Прикрепить файл) -->
+<div class="sheet-bg" id="toolsSheet" onclick="if(event.target===this) closeSheets()">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <b>Инструменты</b>
+      <button class="icon-btn" style="width:28px;height:28px;" onclick="closeSheets()">✕</button>
+    </div>
+    <button class="sheet-item" onclick="toggleWeb()"><span>🌐 Поиск в интернете (Perplexity)</span><span class="tag">+10 ⚡</span></button>
+    <button class="sheet-item" onclick="setSpecialMode('photo')"><span id="lblPhoto">🎨 Создать изображение (FLUX 3.1)</span><span class="tag" id="costPhoto">18 ⚡</span></button>
+    <button class="sheet-item" onclick="setSpecialMode('song')"><span id="lblSong">🎵 Создать песню (Google Lyria 3)</span><span class="tag" id="costSong">35 ⚡</span></button>
+    <button class="sheet-item" onclick="closeSheets();document.getElementById('fileInput').click()"><span>📎 Прикрепить фото с устройства</span><span class="tag">+5 ⚡</span></button>
+  </div>
+</div>
+
+<!-- Шторка истории диалогов -->
+<div class="sheet-bg" id="histSheet" onclick="if(event.target===this) closeSheets()">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <b>Чаты</b>
+      <button class="icon-btn" style="width:28px;height:28px;" onclick="closeSheets()">✕</button>
+    </div>
+    <button class="btn" onclick="newChat()" style="margin:6px 0;">+ Новый чат</button>
+    <div id="histList" style="display:flex;flex-direction:column;gap:6px;"></div>
+  </div>
+</div>
+
+<!-- Окно запуска интерактивных HTML-игр и тестов -->
+<div class="sheet-bg" id="artSheet" onclick="if(event.target===this) closeSheets()">
+  <div class="sheet" style="height:85dvh;max-height:85dvh;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <b>Предпросмотр</b>
+      <button class="icon-btn" style="width:28px;height:28px;" onclick="closeSheets()">✕</button>
+    </div>
+    <iframe id="artFrame" style="flex:1;width:100%;border:1px solid var(--border);border-radius:12px;background:#0b0f17;"></iframe>
   </div>
 </div>
 
 <header>
-  <div class="logo">🌿 Core AI <span class="badge" id="statusBadge">FREE</span></div>
+  <button class="icon-btn" onclick="openHist()">☰</button>
+  <button class="model-picker-btn" onclick="openModels()">
+    <span id="curModelTitle">Base-S • GPT-6 Luna</span> <span style="color:var(--muted);font-size:11px;">⌄</span>
+  </button>
   <div class="hdr-right">
-    <div class="pill" id="musicBtn" style="color:#a5b4fc;" onclick="toggleC418()">🎵 C418</div>
-    <div class="pill" id="energyDisplay" style="color:#fcd34d;">⚡ 30</div>
+    <button class="icon-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+    <div class="energy-pill" id="energyDisplay">⚡ 30</div>
   </div>
 </header>
 
 <div class="tab-view active" id="tab-chat">
-  <div class="chat-top">
-    <div class="pill" onclick="openHistory()">🗂 Чаты</div>
-    <div class="chip active" id="chip-bases" onclick="selectModel('bases')">Base-S</div>
-    <div class="chip" id="chip-basec" onclick="selectModel('basec')">Base-C</div>
-    <div class="chip" id="chip-basex" onclick="selectModel('basex')">Base-X</div>
-    <div class="chip" id="chip-pros" onclick="selectModel('pros')">Pro-S</div>
-    <div class="chip" id="chip-proc" onclick="selectModel('proc')">Pro-C</div>
-    <div class="chip" id="chip-prox" onclick="selectModel('prox')">Pro-X</div>
-    <div class="chip" id="chip-ultras" onclick="selectModel('ultras')">Ultra-S</div>
-    <div class="chip" id="chip-ultrac" onclick="selectModel('ultrac')">Ultra-C</div>
-    <div class="chip" id="chip-ultrax" onclick="selectModel('ultrax')">Ultra-X</div>
-    <div class="chip" id="chip-code" onclick="selectModel('code')">💻 Code</div>
-    <div class="chip" id="chip-mix" onclick="selectModel('mix')">🔥 Mix</div>
-  </div>
   <div id="chat"></div>
-  <div class="input-wrap">
-    <div class="tools-row">
-      <div class="tool-toggle" id="webToggle" onclick="toggleWebSearch()">🌐 Поиск (+10⚡)</div>
-      <div class="tool-toggle" id="photoTag" onclick="fillPrefix('фото ')">🎨 Фото (18⚡)</div>
-      <div class="tool-toggle" id="songTag" onclick="fillPrefix('песня ')">🎵 Песня (35⚡)</div>
-      <div class="tool-toggle" id="attachTag" onclick="document.getElementById('fileInput').click()">📎 Фото (+5⚡)</div>
-    </div>
-    <div class="input-row">
-      <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleImageAttach(event)">
-      <input id="prompt" type="text" placeholder="Запрос, «фото ...» или «песня ...»" onkeydown="if(event.key==='Enter') sendMsg()">
-      <button class="send" id="sendBtn" onclick="sendMsg()">➤</button>
+  <div class="composer">
+    <div class="active-mode-bar" id="modeBar"></div>
+    <div class="pill-box">
+      <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="onAttach(event)">
+      <button class="plus-btn" onclick="openTools()">+</button>
+      <input id="prompt" type="text" placeholder="Сообщение Core AI..." onkeydown="if(event.key==='Enter') sendMsg()">
+      <button class="send-btn" id="sendBtn" onclick="sendMsg()">↑</button>
     </div>
   </div>
 </div>
 
-<div class="tab-view" id="tab-models"><div class="scroll-page" id="modelsContainer"></div></div>
-<div class="tab-view" id="tab-shop"><div class="scroll-page" id="shopContainer"></div></div>
+<div class="tab-view" id="tab-shop"><div class="scroll-page" id="shopBox"></div></div>
 
 <div class="tab-view" id="tab-bonus">
   <div class="scroll-page">
     <div class="card">
-      <h3><span>🎁 Ежедневный бонус</span> <span class="price-tag">+15 ⚡</span></h3>
-      <p>Перейди в канал @CorrreAi ИЛИ поделись сайтом с другом (если нет Telegram):</p>
-      <a class="btn dark" id="spLink" href="#" target="_blank" onclick="unlockDaily()" style="margin-bottom:6px;">📢 Канал проекта @CorrreAi</a>
-      <button class="btn dark" onclick="shareForDaily()" style="margin-bottom:6px;">📤 Поделиться сайтом (если нет ТГ)</button>
+      <h3><span>🎁 Ежедневный бонус</span> <span class="tag">+15 ⚡</span></h3>
+      <p>Подпишись на @CorrreAi или поделись ссылкой с другом (если нет Telegram):</p>
+      <a class="btn dark" id="spLink" href="#" target="_blank" onclick="dailyOk=true;localStorage.setItem('c_dok','1')" style="margin-bottom:6px;">Канал @CorrreAi</a>
+      <button class="btn dark" onclick="shareDaily()" style="margin-bottom:6px;">Поделиться сайтом</button>
       <button class="btn" onclick="claimDaily()">Забрать +15 ⚡</button>
     </div>
     <div class="card gold">
-      <h3><span>♾ Бесконечный двигатель (Друзья)</span></h3>
-      <p>Твой код: <b id="myRefCode" style="color:#fcd34d;">REF-0000</b><br>• 1 друг = <b>+50 ⚡</b><br>• 3 друга = <b>🎭 Персона (7 дн.) + 120 ⚡</b><br>• 5 друзей = <b>👑 VIP (14 дн.) + 300 ⚡</b></p>
-      <button class="btn gold" onclick="copyInvite()">Скопировать приглашение</button>
+      <h3><span>♾ Приглашай друзей</span></h3>
+      <p>Твой код: <b id="refCode" style="color:#fcd34d;">REF-0000</b><br>• 1 друг = <b>+50 ⚡</b><br>• 3 друга = <b>Персона (7 дн.) + 120 ⚡</b><br>• 5 друзей = <b>VIP (14 дн.) + 300 ⚡</b></p>
+      <button class="btn gold" onclick="copyRef()">Скопировать приглашение</button>
     </div>
     <div class="card">
-      <h3><span>🎟 Активация промокода</span></h3>
-      <input id="promoInput" type="text" placeholder="CORE-VIP-XXXX-XXXX" style="margin-bottom:8px;">
-      <button class="btn" onclick="redeemPromo()">Активировать</button>
+      <h3><span>🎟 Промокод</span></h3>
+      <input class="field" id="promoIn" type="text" placeholder="CORE-VIP-XXXX-XXXX">
+      <button class="btn" onclick="usePromo()">Активировать</button>
     </div>
   </div>
 </div>
@@ -142,47 +169,46 @@
 <div class="tab-view" id="tab-settings">
   <div class="scroll-page">
     <div class="card">
-      <h3><span>🖼 Обои и атмосфера</span></h3>
+      <h3><span>🖼 Обои чата</span></h3>
       <div class="wall-grid">
-        <div class="wall-item active" id="w-dark" onclick="setWallpaper('dark')">🌑 Ночной неон</div>
-        <div class="wall-item" id="w-cyber" onclick="setWallpaper('cyber')">🌆 Киберпанк</div>
-        <div class="wall-item" id="w-forest" onclick="setWallpaper('forest')">🌲 Лес C418</div>
-        <div class="wall-item" id="w-meimei" onclick="setWallpaper('meimei')">🐱 Кошка Меймей</div>
+        <div class="wall-item active" id="w-dark" onclick="setWall('dark')">🌑 Минимал</div>
+        <div class="wall-item" id="w-cyber" onclick="setWall('cyber')">🌆 Киберпанк</div>
+        <div class="wall-item" id="w-forest" onclick="setWall('forest')">🌲 Лес</div>
+        <div class="wall-item" id="w-meimei" onclick="setWall('meimei')">🐱 Кошка Меймей</div>
       </div>
     </div>
     <div class="card">
       <h3><span>🚀 Скоро в Core AI</span></h3>
-      <p>• <b>🎬 Генератор видео</b> (Grok Imagine Video 1.5 / Sora)<br>• <b>🧊 3D-генератор</b> (Tripo / Meshy — 3D-модели для игр)</p>
-      <button class="btn dark" onclick="notify('🔥 Голос учтён!')">Проголосовать за запуск</button>
+      <p>• <b>Видео-генератор</b> (Grok Imagine Video 1.5 / Sora)<br>• <b>3D-генератор</b> (Tripo / Meshy — 3D-модели для игр)</p>
+      <button class="btn dark" onclick="toast('🔥 Голос учтён!')">Жду обновление</button>
     </div>
     <div class="card">
       <h3><span>🎭 Характер и память ИИ</span></h3>
-      <p id="tierExpireInfo" style="color:#fcd34d;font-weight:700;">Тариф: FREE • Память: 10 сообщ.</p>
-      <textarea id="customMemory" rows="2" placeholder="Стиль общения (доступно с «Персона» и выше)..." style="margin-bottom:8px;"></textarea>
-      <button class="btn dark" onclick="saveMemory()">Сохранить характер</button>
+      <p id="tierInfo" style="color:#fcd34d;font-weight:700;">Тариф: FREE • Память: 10 сообщ.</p>
+      <textarea class="field" id="memIn" rows="2" placeholder="Стиль ответов (доступно с пакета «Персона»)..."></textarea>
+      <button class="btn dark" onclick="saveMem()">Сохранить</button>
     </div>
     <div class="card">
-      <h3><span>💬 Поддержка / Оформление заказа</span></h3>
-      <p>Укажи любой контакт для ответа (Telegram @ник, ВК или Email):</p>
-      <input id="supUser" type="text" placeholder="Контакт (ТГ / ВК / Email)" style="margin-bottom:8px;">
-      <textarea id="supText" rows="2" placeholder="Выбранный пак, вопрос или код друга..." style="margin-bottom:8px;"></textarea>
-      <button class="btn" id="supSendBtn" onclick="sendSupport()">Отправить заявку</button>
+      <h3><span>💬 Поддержка и покупка</span></h3>
+      <p>Укажи любой контакт (Telegram, ВК или Email) — пришлём реквизиты и код:</p>
+      <input class="field" id="supUser" type="text" placeholder="@Telegram, ВК или Email">
+      <textarea class="field" id="supText" rows="2" placeholder="Выбранный пак, вопрос или код друга..."></textarea>
+      <button class="btn" onclick="sendSup()">Отправить</button>
     </div>
-    <div class="card" id="adminCard" style="display:none;border-color:var(--gold);">
-      <h3 style="color:#fcd34d;">👑 Админ-панель (до перезахода)</h3>
-      <div id="adminBtns" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;"></div>
-      <div id="promoOut" style="padding:10px;background:#090b10;border:1px dashed #f59e0b;border-radius:9px;text-align:center;color:#fcd34d;font-weight:800;user-select:all;">Здесь появится код</div>
+    <div class="card" id="adminBox" style="display:none;border-color:var(--gold);">
+      <h3 style="color:#fcd34d;">👑 Админка (до перезахода)</h3>
+      <div id="adminList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;"></div>
+      <div id="codeOut" style="padding:10px;background:var(--bg);border:1px dashed var(--gold);border-radius:9px;text-align:center;color:#fcd34d;font-weight:800;user-select:all;">Код появится здесь</div>
     </div>
-    <button class="btn dark" onclick="unlockAdmin()">🔐 Вход для администратора</button>
+    <button class="btn dark" onclick="openAdmin()">🔐 Вход для администратора</button>
   </div>
 </div>
 
 <nav class="bottom-nav">
-  <div class="nav-item active" id="nav-chat" onclick="switchTab('chat')"><span class="nav-icon">💬</span>Чат</div>
-  <div class="nav-item" id="nav-models" onclick="switchTab('models')"><span class="nav-icon">🧠</span>Модели</div>
-  <div class="nav-item" id="nav-shop" onclick="switchTab('shop')"><span class="nav-icon">💎</span>Магазин</div>
-  <div class="nav-item" id="nav-bonus" onclick="switchTab('bonus')"><span class="nav-icon">🎁</span>Бонусы</div>
-  <div class="nav-item" id="nav-settings" onclick="switchTab('settings')"><span class="nav-icon">⚙️</span>Ещё</div>
+  <div class="nav-item active" id="nav-chat" onclick="goTab('chat')"><span class="nav-icon">💬</span>Чат</div>
+  <div class="nav-item" id="nav-shop" onclick="goTab('shop')"><span class="nav-icon">💎</span>Магазин</div>
+  <div class="nav-item" id="nav-bonus" onclick="goTab('bonus')"><span class="nav-icon">🎁</span>Бонусы</div>
+  <div class="nav-item" id="nav-settings" onclick="goTab('settings')"><span class="nav-icon">⚙️</span>Настройки</div>
 </nav>
 <script>
 const API_KEY = 'sk-P1wGLyjLjQ6ut7Qn-vc6qklJM48ytmwD';
@@ -193,221 +219,339 @@ const PROTO = location.protocol + '//';
 document.getElementById('spLink').href = PROTO + 't.me/CorrreAi';
 
 const TIERS = {
-  free:    { label:'FREE',       cls:'',        bases:6, basec:6, basex:7, pros:12, proc:12, prox:12, ultras:20, ultrac:20, ultrax:20, code:16, mix:30, photo:18, song:35, ctx:10, mem:false, boost:false },
-  lite:    { label:'⚡ ЛАЙТ',    cls:'',        bases:5, basec:5, basex:6, pros:10, proc:10, prox:10, ultras:16, ultrac:16, ultrax:16, code:13, mix:25, photo:15, song:30, ctx:16, mem:false, boost:false },
-  std:     { label:'🔋 СТАНДАРТ',cls:'',        bases:5, basec:5, basex:6, pros:9,  proc:9,  prox:9,  ultras:15, ultrac:15, ultrax:15, code:12, mix:24, photo:14, song:28, ctx:16, mem:false, boost:false },
-  persona: { label:'🎭 ПЕРСОНА', cls:'',        bases:4, basec:4, basex:5, pros:7,  proc:7,  prox:7,  ultras:12, ultrac:12, ultrax:12, code:10, mix:20, photo:12, song:27, ctx:24, mem:true,  boost:false },
-  creator: { label:'🎨 КРЕАТОР', cls:'',        bases:3, basec:3, basex:4, pros:6,  proc:6,  prox:6,  ultras:10, ultrac:10, ultrax:10, code:8,  mix:18, photo:10, song:26, ctx:32, mem:true,  boost:true  },
-  studio:  { label:'🎬 СТУДИО',  cls:'',        bases:3, basec:3, basex:3, pros:5,  proc:5,  prox:5,  ultras:8,  ultrac:8,  ultrax:8,  code:7,  mix:15, photo:9,  song:24, ctx:40, mem:true,  boost:true  },
-  vip:     { label:'👑 VIP',     cls:'vip',     bases:2, basec:2, basex:3, pros:4,  proc:4,  prox:4,  ultras:7,  ultrac:7,  ultrax:7,  code:6,  mix:13, photo:8,  song:22, ctx:60, mem:true,  boost:true  },
-  founder: { label:'💠 FOUNDER', cls:'founder', bases:1, basec:1, basex:2, pros:3,  proc:3,  prox:3,  ultras:5,  ultrac:5,  ultrax:5,  code:4,  mix:10, photo:6,  song:20, ctx:60, mem:true,  boost:true  }
+  free:    { name:'FREE',     bases:6, basec:6, basex:7, pros:12, proc:12, prox:12, ultras:20, ultrac:20, ultrax:20, code:16, mix:30, photo:18, song:35, ctx:10, mem:false, boost:false },
+  lite:    { name:'ЛАЙТ',     bases:5, basec:5, basex:6, pros:10, proc:10, prox:10, ultras:16, ultrac:16, ultrax:16, code:13, mix:25, photo:15, song:30, ctx:16, mem:false, boost:false },
+  std:     { name:'СТАНДАРТ', bases:5, basec:5, basex:6, pros:9,  proc:9,  prox:9,  ultras:15, ultrac:15, ultrax:15, code:12, mix:24, photo:14, song:28, ctx:16, mem:false, boost:false },
+  persona: { name:'ПЕРСОНА',  bases:4, basec:4, basex:5, pros:7,  proc:7,  prox:7,  ultras:12, ultrac:12, ultrax:12, code:10, mix:20, photo:12, song:27, ctx:24, mem:true,  boost:false },
+  creator: { name:'КРЕАТОР',  bases:3, basec:3, basex:4, pros:6,  proc:6,  prox:6,  ultras:10, ultrac:10, ultrax:10, code:8,  mix:18, photo:10, song:26, ctx:32, mem:true,  boost:true  },
+  studio:  { name:'СТУДИО',   bases:3, basec:3, basex:3, pros:5,  proc:5,  prox:5,  ultras:8,  ultrac:8,  ultrax:8,  code:7,  mix:15, photo:9,  song:24, ctx:40, mem:true,  boost:true  },
+  vip:     { name:'👑 VIP',   bases:2, basec:2, basex:3, pros:4,  proc:4,  prox:4,  ultras:7,  ultrac:7,  ultrax:7,  code:6,  mix:13, photo:8,  song:22, ctx:60, mem:true,  boost:true  },
+  founder: { name:'💠 FOUNDER',bases:1, basec:1, basex:2, pros:3,  proc:3,  prox:3,  ultras:5,  ultrac:5,  ultrax:5,  code:4,  mix:10, photo:6,  song:20, ctx:60, mem:true,  boost:true  }
 };
 
-const MODELS_INFO = [
-  ['bases','⚡ Base-S • GPT-6 Luna','Скоростной движок OpenAI (2026) для быстрых ответов.'],
-  ['basec','🌿 Base-C • Claude Haiku 5.5','Лёгкий и живой движок Anthropic без робо-штампов.'],
-  ['basex','🔥 Base-X • Grok 4.20','Дерзкий базовый движок SpaceXAI без душной морали.'],
-  ['pros','🚀 Pro-S • GPT-6.2 Sol','Новейший универсальный флагман OpenAI (ноябрь 2026).'],
-  ['proc','✨ Pro-C • Claude Sonnet 5.5','Эталонный интеллект Anthropic для сильных текстов.'],
-  ['prox','⚡ Pro-X • Grok 4.3','Рассуждающий движок SpaceXAI с острым юмором.'],
-  ['ultras','💎 Ultra-S • GPT-6.2 Deep','Глубокий аналитический режим флагмана OpenAI.'],
-  ['ultrac','👑 Ultra-C • Claude Sonnet 5.5 Max','Максимальный творческий режим Claude.'],
-  ['ultrax','🛸 Ultra-X • Grok 4.7 Unchained','Флагман SpaceXAI с минимальной цензурой.'],
-  ['code','💻 V1 Code • Claude Code Engine','Пишет чистый код, сайты и мини-игры с запуском в чате.'],
-  ['mix','🔥 V1 Mix • GPT-6.2 + Claude 5.5 + Grok 4.7','Тройной синтез трёх главных флагманов 2026 года.']
+const MODELS = [
+  ['bases',  'Base-S • GPT-6 Luna',       'Быстрый движок OpenAI (2026)'],
+  ['basec',  'Base-C • Claude Haiku 5.5', 'Живой слог от Anthropic'],
+  ['basex',  'Base-X • Grok 4.20',        'Дерзкий стиль без нотаций'],
+  ['pros',   'Pro-S • GPT-6.2 Sol',       'Универсальный флагман OpenAI'],
+  ['proc',   'Pro-C • Claude Sonnet 5.5', 'Эталон креатива Anthropic'],
+  ['prox',   'Pro-X • Grok 4.3',          'Острый ум SpaceXAI'],
+  ['ultras', 'Ultra-S • GPT-6.2 Deep',    'Глубокий анализ OpenAI'],
+  ['ultrac', 'Ultra-C • Claude 5.5 Max',  'Максимум интеллекта Claude'],
+  ['ultrax', 'Ultra-X • Grok 4.7',        'Флагман xAI без душной морали'],
+  ['code',   '💻 Code • Code Engine',     'Код, сайты и мини-игры'],
+  ['mix',    '🔥 Mix • Тройной синтез',   'GPT-6.2 + Claude 5.5 + Grok 4.7']
 ];
 
-const PACKS_INFO = [
-  ['founder','💠 Основатель (Founder)','1 990 ₽','🔥 Осталось 7 из 10 мест! Все фичи на 90 дн.: 6 500 ⚡ + память 60 сообщ. + мин. цены (Base 1–2⚡, Pro 3⚡, Ultra 5⚡, Mix 10⚡, Фото 6⚡, Песня 20⚡) + скидка 35%.','💠 Основатель 90 дн. (6500 ⚡) за 1990 ₽'],
-  ['gold','👑 VIP-статус (30 дней)','899 ₽','Все фичи младших пакетов: 2 500 ⚡ + память 60 сообщ. + цены (Base 2–3⚡, Pro 4⚡, Ultra 7⚡, Mix 13⚡, Фото 8⚡, Песня 22⚡) + скидка 25%.','👑 VIP 30 дн. (2500 ⚡) за 899 ₽'],
-  ['','🎬 Студио (30 дней)','549 ₽','1 400 ⚡ + память 40 сообщ. + Характер ИИ + Бустер фото + цены (Base 3⚡, Pro 5⚡, Ultra 8⚡, Mix 15⚡, Фото 9⚡).','🎬 Студио 30 дн. (1400 ⚡) за 549 ₽'],
-  ['','🎨 Креатор (30 дней)','349 ₽','750 ⚡ + память 32 сообщ. + промпт-бустер фото + Характер ИИ + цены (Base 3–4⚡, Pro 6⚡, Ultra 10⚡, Фото 10⚡).','🎨 Креатор 30 дн. (750 ⚡) за 349 ₽'],
-  ['','🎭 Персона (30 дней)','229 ₽','420 ⚡ + память 24 сообщ. + открытие «Характера ИИ» в Настройках + скидка на запросы.','🎭 Персона 30 дн. (420 ⚡) за 229 ₽'],
-  ['dark','🔋 Стандарт','119 ₽','190 ⚡ (не сгорают) + память 16 сообщ. + снижение цен на все модели.','🔋 Стандарт (190 ⚡) за 119 ₽'],
-  ['dark','⚡ Лайт Старт (раз в мес.)','50 ₽','70 ⚡ по цене кофе + память 16 сообщ. + снижение цен до базовых.','⚡ Лайт Старт (70 ⚡) за 50 ₽'],
-  ['dark','⚡ Докупка +150 ⚡ (без смены тарифа)','79 ₽','Пополнение баланса ⚡ с сохранением текущего статуса и глубины памяти.','⚡ Докупка +150 ⚡ за 79 ₽'],
-  ['dark','⚡ Докупка +500 ⚡ (без смены тарифа)','199 ₽','Выгодное пополнение баланса ⚡ без сброса текущего тарифа.','⚡ Докупка +500 ⚡ за 199 ₽'],
-  ['dark','⚡ Докупка +1500 ⚡ (без смены тарифа)','449 ₽','Максимальный запас энергии ⚡ с сохранением всех привилегий.','⚡ Докупка +1500 ⚡ за 449 ₽']
+const PACKS = [
+  ['cyan','💠 Основатель (Founder)','1 990 ₽','🔥 Осталось 7 из 10 мест! Все фичи на 90 дн.: 6 500 ⚡ + память 60 сообщ. + мин. цены (Base 1–2⚡, Pro 3⚡, Ultra 5⚡, Mix 10⚡, Фото 6⚡, Песня 20⚡) + скидка 35%.','Основатель 90 дн. (6500 ⚡) — 1990 ₽'],
+  ['gold','👑 VIP-статус (30 дн.)','899 ₽','Все фичи младших пакетов: 2 500 ⚡ + память 60 сообщ. + низкие цены (Base 2–3⚡, Pro 4⚡, Ultra 7⚡, Mix 13⚡, Фото 8⚡) + скидка 25%.','VIP 30 дн. (2500 ⚡) — 899 ₽'],
+  ['','🎬 Студио (30 дн.)','549 ₽','1 400 ⚡ + память 40 сообщ. + Характер ИИ + Бустер фото + выгодный тариф (Base 3⚡, Pro 5⚡, Ultra 8⚡, Mix 15⚡, Фото 9⚡).','Студио 30 дн. (1400 ⚡) — 549 ₽'],
+  ['','🎨 Креатор (30 дн.)','349 ₽','750 ⚡ + память 32 сообщ. + промпт-бустер фото + Характер ИИ + цены (Base 3–4⚡, Pro 6⚡, Ultra 10⚡, Фото 10⚡).','Креатор 30 дн. (750 ⚡) — 349 ₽'],
+  ['','🎭 Персона (30 дн.)','229 ₽','420 ⚡ + память 24 сообщ. + открытие «Характера ИИ» в Настройках + скидка на запросы.','Персона 30 дн. (420 ⚡) — 229 ₽'],
+  ['dark','🔋 Стандарт','119 ₽','190 ⚡ (не сгорают) + память 16 сообщ. + снижение цен на все модели.','Стандарт (190 ⚡) — 119 ₽'],
+  ['dark','⚡ Лайт Старт (1р/мес)','50 ₽','70 ⚡ по цене кофе + память 16 сообщ. + снижение цен до базовых.','Лайт Старт (70 ⚡) — 50 ₽'],
+  ['dark','⚡ Докупка +150 ⚡','79 ₽','Пополнение баланса ⚡ без смены текущего статуса и памяти.','Докупка +150 ⚡ — 79 ₽'],
+  ['dark','⚡ Докупка +500 ⚡','199 ₽','Выгодное пополнение баланса ⚡ без сброса текущего тарифа.','Докупка +500 ⚡ — 199 ₽'],
+  ['dark','⚡ Докупка +1 500 ⚡','449 ₽','Максимальная докупка ⚡ с сохранением всех привилегий.','Докупка +1500 ⚡ — 449 ₽']
 ];
 
-let currentModel = 'bases', webSearchOn = false, attachedImgB64 = '';
-let tier = localStorage.getItem('core_tier') || 'free';
-let tierUntil = parseInt(localStorage.getItem('core_tier_until') || '0');
-let energy = parseInt(localStorage.getItem('core_energy') || '30');
-let usedPromos = JSON.parse(localStorage.getItem('core_used_promos') || '[]');
-let customMem = localStorage.getItem('core_mem') || '';
-let dailyUnlocked = localStorage.getItem('core_daily_ok') === '1';
-let sessions = JSON.parse(localStorage.getItem('core_sessions') || '[]');
-let activeSessionId = localStorage.getItem('core_active_sid') || '';
+let curModel = 'bases', webOn = false, specMode = '', attImg = '';
+let tier = localStorage.getItem('c_tier') || 'free';
+let tierUntil = parseInt(localStorage.getItem('c_until') || '0');
+let energy = parseInt(localStorage.getItem('c_en') || '30');
+let usedCodes = JSON.parse(localStorage.getItem('c_codes') || '[]');
+let customMem = localStorage.getItem('c_mem') || '';
+let dailyOk = localStorage.getItem('c_dok') === '1';
+let sessions = JSON.parse(localStorage.getItem('c_sess') || '[]');
+let activeSid = localStorage.getItem('c_sid') || '';
 
-let myRef = localStorage.getItem('core_ref_id');
-if (!myRef) { myRef = 'REF-' + Math.floor(1000 + Math.random() * 9000); localStorage.setItem('core_ref_id', myRef); }
-document.getElementById('myRefCode').textContent = myRef;
-document.getElementById('customMemory').value = customMem;
-  if (!dailyUnlocked) return notify('⚠️ Перейди в канал @CorrreAi или нажми «Поделиться сайтом»!');
-  const last = parseInt(localStorage.getItem('core_daily_ts') || '0');
-  if (Date.now() - last < 86400000) return notify('⏳ Бонус уже получен! Жди ' + Math.ceil((86400000 - (Date.now() - last)) / 3600000) + ' ч.');
-  localStorage.setItem('core_daily_ts', String(Date.now())); energy += 15; localStorage.setItem('core_energy', energy); updateUI(); notify('🎉 +15 ⚡ начислено!');
-}
-function saveMemory() { if (!getT().mem) return notify('🔒 Доступно с пакета «Персона»!'); customMem = document.getElementById('customMemory').value.trim(); localStorage.setItem('core_mem', customMem); notify('🧠 Сохранено!'); }
+let myRef = localStorage.getItem('c_ref');
+if (!myRef) { myRef = 'REF-' + Math.floor(1000 + Math.random() * 9000); localStorage.setItem('c_ref', myRef); }
+document.getElementById('refCode').textContent = myRef;
+document.getElementById('memIn').value = customMem;
 
-function calcChecksum(str) { let s = 0; for (let i = 0; i < str.length; i++) s = (s * 31 + str.charCodeAt(i)) % 9000 + 1000; return String(s); }
-function genCode(type) { const r = Math.floor(1000 + Math.random() * 9000); const raw = 'CORE-' + type + '-' + r; document.getElementById('promoOut').textContent = raw + '-' + calcChecksum(raw); }
-function setTimedTier(nt, d) { tier = nt; tierUntil = d > 0 ? (Date.now() + d * 86400000) : 0; localStorage.setItem('core_tier', tier); localStorage.setItem('core_tier_until', String(tierUntil)); }
-
-function unlockAdmin() {
-  if (prompt('Пароль админа:') !== ADMIN_PASS) return notify('❌ Неверный пароль');
-  document.getElementById('adminCard').style.display = 'block';
-  const box = document.getElementById('adminBtns'); box.textContent = '';
-  const items = new Array(
-    { t: 'Вкл/Выкл 💠 Founder у себя', fn: () => { if (tier === 'founder') setTimedTier('free', 0); else setTimedTier('founder', 90); updateUI(); } },
-    { t: '+500 ⚡ себе на баланс', fn: () => { energy += 500; localStorage.setItem('core_energy', energy); updateUI(); } },
-    { t: 'Код: 💠 Основатель 90д (6500⚡)', fn: () => genCode('FND') },
-    { t: 'Код: 👑 VIP 30д (2500⚡)', fn: () => genCode('VIP') },
-    { t: 'Код: 👑 VIP 14д за 5 друзей (300⚡)', fn: () => genCode('VIP14') },
-    { t: 'Код: 🎬 Студио 30д (1400⚡)', fn: () => genCode('STD') },
-    { t: 'Код: 🎨 Креатор 30д (750⚡)', fn: () => genCode('CRT') },
-    { t: 'Код: 🎭 Персона 30д (420⚡)', fn: () => genCode('PRS') },
-    { t: 'Код: 🎭 Персона 7д за 3 друзей (120⚡)', fn: () => genCode('PRS7') },
-    { t: 'Код: 🎁 +50 ⚡ (1 друг)', fn: () => genCode('50') },
-    { t: 'Код: ⚡ +150 ⚡', fn: () => genCode('150') },
-    { t: 'Код: ⚡ +500 ⚡', fn: () => genCode('500') },
-    { t: 'Код: ⚡ +1500 ⚡', fn: () => genCode('1500') }
-  );
-  items.forEach(it => { const b = document.createElement('button'); b.className = 'btn dark'; b.textContent = it.t; b.onclick = it.fn; box.appendChild(b); });
-  notify('👑 Админка открыта (закроется при перезаходе)');
-}
-
-function redeemPromo() {
-  const code = document.getElementById('promoInput').value.trim().toUpperCase();
-  if (!code || usedPromos.includes(code)) return notify('❌ Код неверный или уже использован!');
-  const parts = code.split('-');
-  if (parts.length !== 4 || parts.at(0) !== 'CORE' || calcChecksum(parts.at(0) + '-' + parts.at(1) + '-' + parts.at(2)) !== parts.at(3)) return notify('❌ Недействительный код');
-  usedPromos.push(code); localStorage.setItem('core_used_promos', JSON.stringify(usedPromos));
-  const p = parts.at(1);
-  if (p === 'FND') { setTimedTier('founder', 90); energy += 6500; }
-  else if (p === 'VIP') { setTimedTier('vip', 30); energy += 2500; }
-  else if (p === 'VIP14') { setTimedTier('vip', 14); energy += 300; }
-  else if (p === 'STD') { setTimedTier('studio', 30); energy += 1400; }
-  else if (p === 'CRT') { setTimedTier('creator', 30); energy += 750; }
-  else if (p === 'PRS') { setTimedTier('persona', 30); energy += 420; }
-  else if (p === 'PRS7') { setTimedTier('persona', 7); energy += 120; }
-  else if (p === '190') { if (tier === 'free' || tier === 'lite') setTimedTier('std', 0); energy += 190; }
-  else if (p === '70') { if (tier === 'free') setTimedTier('lite', 30); energy += 70; }
-  else if (!isNaN(parseInt(p))) energy += parseInt(p);
-  localStorage.setItem('core_energy', energy); updateUI(); document.getElementById('promoInput').value = ''; notify('🎉 Промокод активирован!');
-}
-async function sendSupport() {
-  const u = document.getElementById('supUser').value.trim(), txt = document.getElementById('supText').value.trim();
-  if (!u || !txt) return notify('⚠️ Укажи контакт и текст!');
-  const res = await fetch(PROTO + 'api.telegram.org/bot' + BOT_TOKEN + '/sendMessage', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: ADMIN_TG_ID, text: '📩 Заявка Core AI:\nКонтакт: ' + u + '\nКод: ' + myRef + '\nТариф: ' + getT().label + '\nТекст: ' + txt })
+function toast(m) { const t = document.getElementById('toastBox'); t.textContent = m; t.style.display = 'block'; clearTimeout(window.tt); window.tt = setTimeout(() => t.style.display = 'none', 3000); }
+function getT() { if (tierUntil > 0 && Date.now() > tierUntil) { tier = 'free'; tierUntil = 0; localStorage.setItem('c_tier','free'); localStorage.setItem('c_until','0'); } return TIERS[tier] || TIERS.free; }
+function closeSheets() { ['modelSheet','toolsSheet','histSheet','artSheet'].forEach(id => document.getElementById(id).classList.remove('open')); }
+function openModels() {
+  const t = getT(), box = document.getElementById('modelsList'); box.textContent = '';
+  MODELS.forEach(m => {
+    const b = document.createElement('button'); b.className = 'sheet-item' + (m.at(0) === curModel ? ' active' : '');
+    b.innerHTML = '<div><b>' + m.at(1) + '</b><div style="font-size:11px;color:var(--muted);">' + m.at(2) + '</div></div><span class="tag">' + t[m.at(0)] + ' ⚡</span>';
+    b.onclick = () => { curModel = m.at(0); updateUI(); closeSheets(); };
+    box.appendChild(b);
   });
-  if (res.ok) { notify('✅ Заявка отправлена!'); document.getElementById('supText').value = ''; } else notify('⚠️ Ошибка отправки');
+  document.getElementById('modelSheet').classList.add('open');
+}
+function openTools() { document.getElementById('toolsSheet').classList.add('open'); }
+function updateUI() {
+  const t = getT();
+  document.getElementById('energyDisplay').textContent = '⚡ ' + energy;
+  const mObj = MODELS.find(x => x.at(0) === curModel) || MODELS.at(0);
+  document.getElementById('curModelTitle').textContent = mObj.at(1) + ' (' + t[curModel] + '⚡)';
+  document.getElementById('costPhoto').textContent = t.photo + ' ⚡';
+  document.getElementById('costSong').textContent = t.song + ' ⚡';
+  const exp = document.getElementById('tierInfo');
+  exp.textContent = tierUntil > 0 ? ('Тариф: ' + t.name + ' (~' + Math.max(1, Math.ceil((tierUntil - Date.now()) / 86400000)) + ' дн.) • Память: ' + t.ctx + ' сообщ.') : ('Тариф: ' + t.name + ' • Память: ' + t.ctx + ' сообщ.');
+
+  const bar = document.getElementById('modeBar'); bar.textContent = '';
+  if (webOn || specMode || attImg) {
+    bar.style.display = 'flex';
+    if (webOn) bar.innerHTML += '<span class="mode-badge">🌐 Поиск (+10⚡) <b onclick="webOn=false;updateUI()">✕</b></span>';
+    if (specMode === 'photo') bar.innerHTML += '<span class="mode-badge">🎨 Фото (' + t.photo + '⚡) <b onclick="specMode=\'\';updateUI()">✕</b></span>';
+    if (specMode === 'song') bar.innerHTML += '<span class="mode-badge">🎵 Песня (' + t.song + '⚡) <b onclick="specMode=\'\';updateUI()">✕</b></span>';
+    if (attImg) bar.innerHTML += '<span class="mode-badge">📎 Фото (+5⚡) <b onclick="attImg=\'\';updateUI()">✕</b></span>';
+  } else bar.style.display = 'none';
+
+  const sBox = document.getElementById('shopBox'); sBox.textContent = '';
+  PACKS.forEach(p => {
+    const c = document.createElement('div'); c.className = 'card ' + p.at(0);
+    c.innerHTML = '<h3><span>' + p.at(1) + '</span><span class="tag">' + p.at(2) + '</span></h3><p>' + p.at(3) + '</p>';
+    const b = document.createElement('button'); b.className = 'btn ' + p.at(0); b.textContent = 'Оформить';
+    b.onclick = () => { document.getElementById('supText').value = 'Хочу оформить: ' + p.at(4); goTab('settings'); toast('👇 Укажи контакт и нажми «Отправить»'); };
+    c.appendChild(b); sBox.appendChild(c);
+  });
+}
+updateUI();
+
+function toggleWeb() { webOn = !webOn; specMode = ''; updateUI(); closeSheets(); }
+function setSpecialMode(m) { specMode = (specMode === m) ? '' : m; webOn = false; updateUI(); closeSheets(); document.getElementById('prompt').focus(); }
+function onAttach(e) {
+  const f = e.target.files.item(0); if (!f) return;
+  if (f.size > 4 * 1024 * 1024) return toast('⚠️ Макс. размер фото 4 МБ');
+  const r = new FileReader(); r.onload = () => { attImg = r.result; updateUI(); }; r.readAsDataURL(f);
 }
 
-function fillPrefix(p) { input.value = p; input.focus(); }
-function addMessageUI(text, isUser, withTools) {
-  const div = document.createElement('div'); div.className = 'msg ' + (isUser ? 'user' : 'bot'); div.textContent = text;
-  if (!isUser && withTools) {
+function setWall(w) {
+  localStorage.setItem('c_wall', w);
+  new Array('dark','cyber','forest','meimei').forEach(id => document.getElementById('w-' + id).classList.toggle('active', id === w));
+  const b = document.body;
+  if (w === 'cyber') b.style.backgroundImage = 'linear-gradient(rgba(13,15,20,0.74),rgba(13,15,20,0.84)),url("https://unsplash.com")';
+  else if (w === 'forest') b.style.backgroundImage = 'linear-gradient(rgba(13,15,20,0.7),rgba(13,15,20,0.84)),url("https://unsplash.com")';
+  else if (w === 'meimei') b.style.backgroundImage = 'linear-gradient(rgba(13,15,20,0.68),rgba(13,15,20,0.84)),url("https://unsplash.com")';
+  else b.style.backgroundImage = 'none';
+}
+setWall(localStorage.getItem('c_wall') || 'dark');
+let actx = null, atmr = null, mOn = false;
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  if (mOn) { clearInterval(atmr); if (actx) actx.close(); mOn = false; btn.style.color = ''; return; }
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  const n = new Array(261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66); let i = 0;
+  function step() {
+    if (!actx) return;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine'; o.frequency.value = n.at(i % n.length);
+    g.gain.setValueAtTime(0.001, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.05, actx.currentTime + 0.4);
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 2.8);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 2.9); i++;
+  }
+  step(); atmr = setInterval(step, 2400); mOn = true; btn.style.color = '#6ee7b7';
+}
+
+function getSess() {
+  let s = sessions.find(x => x.id === activeSid);
+  if (!s) { s = { id: 's_' + Date.now(), title: 'Новый чат', msgs: new Array() }; sessions.unshift(s); activeSid = s.id; saveSess(); }
+  return s;
+}
+function saveSess() { localStorage.setItem('c_sess', JSON.stringify(sessions)); localStorage.setItem('c_sid', activeSid); }
+
+function renderChat() {
+  const s = getSess(), box = document.getElementById('chat'); box.textContent = '';
+  if (s.msgs.length === 0) {
+    box.innerHTML = '<div class="empty-state"><h2>Чем помочь?</h2><p>Нажми на модель сверху, чтобы сменить движок, или на «+» для поиска в сети, генерации фото и песен.</p></div>';
+  } else {
+    s.msgs.forEach(m => {
+      const d = addMsg(m.content, m.role === 'user', m.role === 'assistant');
+      if (m.img) { const im = new Image(); im.src = m.img; d.appendChild(im); }
+      if (m.audio) { const au = new Audio(m.audio); au.controls = true; d.appendChild(au); }
+    });
+  }
+}
+function newChat() { const s = { id: 's_' + Date.now(), title: 'Новый чат', msgs: new Array() }; sessions.unshift(s); activeSid = s.id; saveSess(); renderChat(); closeSheets(); }
+function openHist() {
+  const list = document.getElementById('histList'); list.textContent = '';
+  sessions.forEach(s => {
+    const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:6px;';
+    const b = document.createElement('button'); b.className = 'btn ' + (s.id === activeSid ? '' : 'dark'); b.textContent = s.title;
+    b.onclick = () => { activeSid = s.id; saveSess(); renderChat(); closeSheets(); };
+    const del = document.createElement('button'); del.className = 'icon-btn'; del.textContent = '🗑';
+    del.onclick = () => { sessions = sessions.filter(x => x.id !== s.id); if (activeSid === s.id) activeSid = ''; saveSess(); openHist(); renderChat(); };
+    row.appendChild(b); row.appendChild(del); list.appendChild(row);
+  });
+  document.getElementById('histSheet').classList.add('open');
+}
+renderChat();
+
+function goTab(name) { new Array('chat','shop','bonus','settings').forEach(t => { document.getElementById('tab-' + t).classList.toggle('active', t === name); document.getElementById('nav-' + t).classList.toggle('active', t === name); }); }
+function shareDaily() {
+  const txt = '🔥 Core AI — GPT-6.2 Sol, Claude 5.5, Grok 4.7, поиск в сети и генератор песен без VPN: ' + location.href;
+  if (navigator.share) navigator.share({ title: 'Core AI', text: txt, url: location.href }).catch(() => {});
+  else navigator.clipboard?.writeText(txt);
+  dailyOk = true; localStorage.setItem('c_dok', '1'); toast('✅ Готово! Забирай +15 ⚡');
+}
+function copyRef() { navigator.clipboard?.writeText('🔥 Core AI: ' + location.href + ' — укажи мой код ' + myRef + ' в Поддержке!'); toast('📋 Код ' + myRef + ' скопирован'); }
+function claimDaily() {
+  if (!dailyOk) return toast('⚠️ Подпишись на @CorrreAi или поделись сайтом!');
+  const last = parseInt(localStorage.getItem('c_dts') || '0');
+  if (Date.now() - last < 86400000) return toast('⏳ Жди ' + Math.ceil((86400000 - (Date.now() - last)) / 3600000) + ' ч.');
+  localStorage.setItem('c_dts', String(Date.now())); energy += 15; localStorage.setItem('c_en', energy); updateUI(); toast('🎉 +15 ⚡ начислено!');
+}
+function saveMem() { if (!getT().mem) return toast('🔒 Доступно с пакета «Персона»'); customMem = document.getElementById('memIn').value.trim(); localStorage.setItem('c_mem', customMem); toast('🧠 Сохранено'); }
+function chk(s) { let x = 0; for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) % 9000 + 1000; return String(x); }
+function genCode(tp) { const raw = 'CORE-' + tp + '-' + Math.floor(1000 + Math.random() * 9000); document.getElementById('codeOut').textContent = raw + '-' + chk(raw); }
+function setTier(nt, d) { tier = nt; tierUntil = d > 0 ? (Date.now() + d * 86400000) : 0; localStorage.setItem('c_tier', tier); localStorage.setItem('c_until', String(tierUntil)); }
+
+function openAdmin() {
+  if (prompt('Пароль:') !== ADMIN_PASS) return toast('❌ Неверный пароль');
+  document.getElementById('adminBox').style.display = 'block';
+  const box = document.getElementById('adminList'); box.textContent = '';
+  const btns = new Array(
+    new Array('Вкл/Выкл 💠 Founder', () => { setTier(tier === 'founder' ? 'free' : 'founder', tier === 'founder' ? 0 : 90); updateUI(); }),
+    new Array('+500 ⚡ себе', () => { energy += 500; localStorage.setItem('c_en', energy); updateUI(); }),
+    new Array('Код: Основатель (6500⚡)', () => genCode('FND')), new Array('Код: VIP 30д (2500⚡)', () => genCode('VIP')),
+    new Array('Код: VIP 14д (300⚡)', () => genCode('VIP14')), new Array('Код: Студио (1400⚡)', () => genCode('STD')),
+    new Array('Код: Креатор (750⚡)', () => genCode('CRT')), new Array('Код: Персона (420⚡)', () => genCode('PRS')),
+    new Array('Код: Персона 7д (120⚡)', () => genCode('PRS7')), new Array('Код: +50 ⚡ (друг)', () => genCode('50')),
+    new Array('Код: +150 ⚡', () => genCode('150')), new Array('Код: +500 ⚡', () => genCode('500')), new Array('Код: +1500 ⚡', () => genCode('1500'))
+  );
+  btns.forEach(x => { const b = document.createElement('button'); b.className = 'btn dark'; b.textContent = x.at(0); b.onclick = x.at(1); box.appendChild(b); });
+}
+
+function usePromo() {
+  const c = document.getElementById('promoIn').value.trim().toUpperCase();
+  if (!c || usedCodes.includes(c)) return toast('❌ Код неверный или использован');
+  const p = c.split('-');
+  if (p.length !== 4 || p.at(0) !== 'CORE' || chk(p.at(0) + '-' + p.at(1) + '-' + p.at(2)) !== p.at(3)) return toast('❌ Недействительный код');
+  usedCodes.push(c); localStorage.setItem('c_codes', JSON.stringify(usedCodes));
+  const k = p.at(1);
+  if (k === 'FND') { setTier('founder', 90); energy += 6500; }
+  else if (k === 'VIP') { setTier('vip', 30); energy += 2500; }
+  else if (k === 'VIP14') { setTier('vip', 14); energy += 300; }
+  else if (k === 'STD') { setTier('studio', 30); energy += 1400; }
+  else if (k === 'CRT') { setTier('creator', 30); energy += 750; }
+  else if (k === 'PRS') { setTier('persona', 30); energy += 420; }
+  else if (k === 'PRS7') { setTier('persona', 7); energy += 120; }
+  else if (k === '190') { if (tier === 'free' || tier === 'lite') setTier('std', 0); energy += 190; }
+  else if (k === '70') { if (tier === 'free') setTier('lite', 30); energy += 70; }
+  else if (!isNaN(parseInt(k))) energy += parseInt(k);
+  localStorage.setItem('c_en', energy); updateUI(); document.getElementById('promoIn').value = ''; toast('🎉 Активировано!');
+}
+
+async function sendSup() {
+  const u = document.getElementById('supUser').value.trim(), txt = document.getElementById('supText').value.trim();
+  if (!u || !txt) return toast('⚠️ Укажи контакт и текст');
+  const r = await fetch(PROTO + 'api.telegram.org/bot' + BOT_TOKEN + '/sendMessage', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: ADMIN_TG_ID, text: '📩 Заявка Core AI:\nКонтакт: ' + u + '\nКод: ' + myRef + '\nТариф: ' + getT().name + '\nТекст: ' + txt })
+  });
+  if (r.ok) { toast('✅ Отправлено!'); document.getElementById('supText').value = ''; } else toast('⚠️ Ошибка');
+}
+
+function addMsg(text, isU, tools) {
+  const box = document.getElementById('chat');
+  if (box.querySelector('.empty-state')) box.textContent = '';
+  const d = document.createElement('div'); d.className = 'msg ' + (isU ? 'user' : 'bot'); d.textContent = text;
+  if (!isU && tools) {
     const tk = String.fromCharCode(96).repeat(3);
-    const rx = new RegExp(tk + 'html\\s*([\\s\\S]*?)' + tk, 'i');
-    const m = text.match(rx);
-    if (m) {
-      const b = document.createElement('button'); b.className = 'mini-btn'; b.textContent = '🚀 Запустить интерактив';
-      b.onclick = () => { document.getElementById('artifactFrame').srcdoc = m.at(1); document.getElementById('artifactOverlay').classList.add('open'); };
-      div.appendChild(document.createElement('br')); div.appendChild(b);
+    const i1 = text.indexOf(tk + 'html'), i2 = i1 !== -1 ? text.indexOf(tk, i1 + 7) : -1;
+    if (i1 !== -1 && i2 !== -1) {
+      const code = text.slice(i1 + 7, i2).trim();
+      const b = document.createElement('button'); b.className = 'run-btn'; b.textContent = '▶ Запустить';
+      b.onclick = () => { document.getElementById('artFrame').srcdoc = code; document.getElementById('artSheet').classList.add('open'); };
+      d.appendChild(document.createElement('br')); d.appendChild(b);
     }
   }
-  chat.appendChild(div); chat.scrollTop = chat.scrollHeight; return div;
+  box.appendChild(d); box.scrollTop = box.scrollHeight; return d;
 }
 
-async function callRouter(baseUrl, model, msgList, temp) {
-  const res = await fetch(baseUrl + '/chat/completions', {
+async function apiLLM(url, mod, msgs, tmp) {
+  const r = await fetch(url + '/chat/completions', {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
-    body: JSON.stringify({ model: model, messages: msgList, temperature: temp })
+    body: JSON.stringify({ model: mod, messages: msgs, temperature: tmp })
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.error?.message || 'Ошибка API');
-  return data.choices.at(0).message.content.trim();
+  const d = await r.json(); if (!r.ok) throw new Error(d?.error?.message || 'Ошибка API');
+  return d.choices.at(0).message.content.trim();
 }
 
 async function sendMsg() {
-  const text = input.value.trim();
-  if (!text && !attachedImgB64) return;
-  input.value = ''; const imgData = attachedImgB64; attachedImgB64 = ''; document.getElementById('attachTag').classList.remove('on');
-  const sess = getActiveSession(); if (sess.msgs.length === 0) sess.title = (text || 'Фото').slice(0, 22);
-  const uDiv = addMessageUI(text || '📎 Фото на анализ', true, false);
-  if (imgData) { const im = new Image(); im.src = imgData; uDiv.appendChild(im); }
-  sess.msgs.push({ role: 'user', content: text || 'Разбери это фото', img: imgData || '' }); saveSessions();
+  const inp = document.getElementById('prompt'), btn = document.getElementById('sendBtn');
+  const txt = inp.value.trim(); if (!txt && !attImg) return;
+  inp.value = ''; const imgD = attImg; attImg = ''; const mode = specMode; specMode = ''; updateUI();
 
-  const baseUrl = PROTO + 'routerai.ru/api/v1', t = getT();
-  if (text.toLowerCase().startsWith('фото ')) {
-    if (energy < t.photo) return addMessageUI('⚠️ Нужно ' + t.photo + ' ⚡!', false, false);
-    let p = text.slice(5).trim(); sendBtn.disabled = true;
-    const w = addMessageUI('🎨 Рисую FLUX 3.1...', false, false);
+  const sess = getSess(); if (sess.msgs.length === 0) sess.title = (txt || 'Фото').slice(0, 22);
+  const uD = addMsg(txt || '📎 Фото', true, false);
+  if (imgD) { const im = new Image(); im.src = imgD; uD.appendChild(im); }
+  sess.msgs.push({ role: 'user', content: txt || 'Разбери это фото', img: imgD || '' }); saveSess();
+
+  const url = PROTO + 'routerai.ru/api/v1', t = getT();
+  if (mode === 'photo' || txt.toLowerCase().startsWith('фото ')) {
+    if (energy < t.photo) return addMsg('⚠️ Нужно ' + t.photo + ' ⚡', false, false);
+    let p = mode === 'photo' ? txt : txt.slice(5).trim(); btn.disabled = true;
+    const w = addMsg('🎨 Рисую FLUX 3.1...', false, false);
     try {
-      if (t.boost) p = await callRouter(baseUrl, 'openai/gpt-6-luna', new Array({ role: 'user', content: 'Translate into detailed English image prompt only: ' + p }), 0.7);
-      const res = await fetch(baseUrl + '/images/generations', {
+      if (t.boost) p = await apiLLM(url, 'openai/gpt-6-luna', new Array({ role: 'user', content: 'Translate into detailed English image prompt only: ' + p }), 0.7);
+      const r = await fetch(url + '/images/generations', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
         body: JSON.stringify({ model: 'black-forest-labs/flux-3-1-image', prompt: p, n: 1, size: '1024x1024' })
       });
-      const data = await res.json(); if (!res.ok) throw new Error(data?.error?.message || 'Ошибка фото');
-      const item = data.data.at(0), url = item.url || ('data:image/png;base64,' + item.b64_json);
-      energy -= t.photo; localStorage.setItem('core_energy', energy); updateUI();
-      w.textContent = '✨ Готово (FLUX 3.1)'; const im = new Image(); im.src = url; w.appendChild(im);
-      sess.msgs.push({ role: 'assistant', content: '✨ Арт: ' + p, img: url }); saveSessions();
+      const d = await r.json(); if (!r.ok) throw new Error(d?.error?.message || 'Ошибка фото');
+      const it = d.data.at(0), u = it.url || ('data:image/png;base64,' + it.b64_json);
+      energy -= t.photo; localStorage.setItem('c_en', energy); updateUI();
+      w.textContent = '✨ Готово'; const im = new Image(); im.src = u; w.appendChild(im);
+      sess.msgs.push({ role: 'assistant', content: '✨ Арт', img: u }); saveSess();
     } catch (e) { w.textContent = '⚠️ ' + e.message; }
-    sendBtn.disabled = false; return;
+    btn.disabled = false; return;
   }
 
-  if (text.toLowerCase().startsWith('песня ')) {
-    if (energy < t.song) return addMessageUI('⚠️ Нужно ' + t.song + ' ⚡!', false, false);
-    const sp = text.slice(6).trim(); sendBtn.disabled = true;
-    const w = addMessageUI('🎵 Сочиняю трек в Google Lyria 3...', false, false);
+  if (mode === 'song' || txt.toLowerCase().startsWith('песня ')) {
+    if (energy < t.song) return addMsg('⚠️ Нужно ' + t.song + ' ⚡', false, false);
+    const sp = mode === 'song' ? txt : txt.slice(6).trim(); btn.disabled = true;
+    const w = addMsg('🎵 Сочиняю трек...', false, false);
     try {
-      const res = await fetch(baseUrl + '/chat/completions', {
+      const r = await fetch(url + '/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
         body: JSON.stringify({ model: 'google/lyria-3-clip-preview', messages: new Array({ role: 'user', content: sp }) })
       });
-      const data = await res.json(); if (!res.ok) throw new Error(data?.error?.message || 'Ошибка музыки');
-      const mObj = data.choices.at(0).message, auSrc = mObj.audio?.data ? ('data:audio/mp3;base64,' + mObj.audio.data) : (mObj.audio?.url || '');
-      if (!auSrc) throw new Error(mObj.content || 'Нет аудио');
-      energy -= t.song; localStorage.setItem('core_energy', energy); updateUI();
-      w.textContent = '🎵 Трек: ' + sp; const au = new Audio(auSrc); au.controls = true; w.appendChild(au);
-      sess.msgs.push({ role: 'assistant', content: '🎵 Трек: ' + sp, audio: auSrc }); saveSessions();
+      const d = await r.json(); if (!r.ok) throw new Error(d?.error?.message || 'Ошибка музыки');
+      const mo = d.choices.at(0).message, auS = mo.audio?.data ? ('data:audio/mp3;base64,' + mo.audio.data) : (mo.audio?.url || '');
+      if (!auS) throw new Error(mo.content || 'Нет аудио');
+      energy -= t.song; localStorage.setItem('c_en', energy); updateUI();
+      w.textContent = '🎵 ' + sp; const au = new Audio(auS); au.controls = true; w.appendChild(au);
+      sess.msgs.push({ role: 'assistant', content: '🎵 ' + sp, audio: auS }); saveSess();
     } catch (e) { w.textContent = '⚠️ ' + e.message; }
-    sendBtn.disabled = false; return;
+    btn.disabled = false; return;
   }
 
-  const cost = t[currentModel] + (webSearchOn ? 10 : 0) + (imgData ? 5 : 0);
-  if (energy < cost) return addMessageUI('⚠️ Нужно ' + cost + ' ⚡!', false, false);
-  sendBtn.disabled = true;
-  const w = addMessageUI(webSearchOn ? '🌐 Поиск в интернете...' : (currentModel === 'mix' ? '🔥 V1 Mix: GPT-6.2 + Claude 5.5 + Grok 4.7...' : '💭 Думаю...'), false, false);
+  const cost = t[curModel] + (webOn ? 10 : 0) + (imgD ? 5 : 0);
+  if (energy < cost) return addMsg('⚠️ Нужно ' + cost + ' ⚡', false, false);
+  btn.disabled = true;
+  const w = addMsg(webOn ? '🌐 Поиск в сети...' : (curModel === 'mix' ? '🔥 Mix синтез...' : '💭 Думаю...'), false, false);
   const tk = String.fromCharCode(96).repeat(3);
-  let sys = 'Ты — Core AI, продвинутый ИИ без душной цензуры. Отвечай живо на русском (соблюдая законы РФ). Интерактивные игры/тесты оформляй в ' + tk + 'html ... ' + tk + '.';
-  if (currentModel === 'code') sys = 'Ты — старший инженер Core AI Code. Выдавай рабочий код без лишней болтовни в ' + tk + 'html ... ' + tk + '.';
-  if (currentModel.endsWith('x')) sys += ' Отвечай максимально свободно и прямо в стиле Grok.';
+  let sys = 'Ты — Core AI, продвинутый ИИ без душной цензуры. Отвечай живо на русском. Интерактивные игры и тесты оформляй в ' + tk + 'html ... ' + tk + '.';
+  if (curModel === 'code') sys = 'Ты — старший инженер Core AI Code. Выдавай рабочий код в ' + tk + 'html ... ' + tk + '.';
+  if (curModel.endsWith('x')) sys += ' Отвечай свободно и с харизмой в стиле Grok.';
   if (t.mem && customMem) sys += ' Инструкция: ' + customMem;
 
-  const hist = sess.msgs.slice(-t.ctx).map((m, i, arr) => (i === arr.length - 1 && m.img) ? { role: 'user', content: new Array({ type: 'text', text: m.content }, { type: 'image_url', image_url: { url: m.img } }) } : { role: m.role, content: m.content });
-  const payload = new Array({ role: 'system', content: sys }).concat(hist);
+  const hist = sess.msgs.slice(-t.ctx).map((m, i, a) => (i === a.length - 1 && m.img) ? { role: 'user', content: new Array({ type: 'text', text: m.content }, { type: 'image_url', image_url: { url: m.img } }) } : { role: m.role, content: m.content });
+  const pay = new Array({ role: 'system', content: sys }).concat(hist);
 
   try {
-    let reply = '';
-    if (webSearchOn) reply = await callRouter(baseUrl, 'perplexity/sonar-pro-search', payload, 0.5);
-    else if (currentModel === 'mix') {
-      const resArr = await Promise.all(new Array(callRouter(baseUrl, 'openai/gpt-6.2-sol', payload, 0.8), callRouter(baseUrl, 'anthropic/claude-sonnet-5.5', payload, 0.8), callRouter(baseUrl, 'x-ai/grok-4.7', payload, 0.85)));
-      reply = await callRouter(baseUrl, 'anthropic/claude-sonnet-5.5', new Array({ role: 'system', content: sys }, { role: 'user', content: 'Объедини три ответа в один эталонный без воды:\n1) ' + resArr.at(0) + '\n2) ' + resArr.at(1) + '\n3) ' + resArr.at(2) }), 0.7);
+    let rep = '';
+    if (webOn) rep = await apiLLM(url, 'perplexity/sonar-pro-search', pay, 0.5);
+    else if (curModel === 'mix') {
+      const arr = await Promise.all(new Array(apiLLM(url, 'openai/gpt-6.2-sol', pay, 0.8), apiLLM(url, 'anthropic/claude-sonnet-5.5', pay, 0.8), apiLLM(url, 'x-ai/grok-4.7', pay, 0.85)));
+      rep = await apiLLM(url, 'anthropic/claude-sonnet-5.5', new Array({ role: 'system', content: sys }, { role: 'user', content: 'Объедини три ответа в один эталонный без воды:\n1) ' + arr.at(0) + '\n2) ' + arr.at(1) + '\n3) ' + arr.at(2) }), 0.7);
     } else {
-      const map = { bases: 'openai/gpt-6-luna', basec: 'anthropic/claude-haiku-5.5', basex: 'x-ai/grok-4.20', pros: 'openai/gpt-6.2-sol', proc: 'anthropic/claude-sonnet-5.5', prox: 'x-ai/grok-4.3', ultras: 'openai/gpt-6.2-sol', ultrac: 'anthropic/claude-sonnet-5.5', ultrax: 'x-ai/grok-4.7', code: 'anthropic/claude-sonnet-5.5' };
-      reply = await callRouter(baseUrl, map[currentModel], payload, currentModel === 'code' ? 0.2 : 0.85);
+      const mp = { bases:'openai/gpt-6-luna', basec:'anthropic/claude-haiku-5.5', basex:'x-ai/grok-4.20', pros:'openai/gpt-6.2-sol', proc:'anthropic/claude-sonnet-5.5', prox:'x-ai/grok-4.3', ultras:'openai/gpt-6.2-sol', ultrac:'anthropic/claude-sonnet-5.5', ultrax:'x-ai/grok-4.7', code:'anthropic/claude-sonnet-5.5' };
+      rep = await apiLLM(url, mp[curModel], pay, curModel === 'code' ? 0.2 : 0.85);
     }
-    energy -= cost; localStorage.setItem('core_energy', energy); updateUI();
-    w.remove(); addMessageUI(reply, false, true); sess.msgs.push({ role: 'assistant', content: reply }); saveSessions();
+    energy -= cost; localStorage.setItem('c_en', energy); updateUI();
+    w.remove(); addMsg(rep, false, true); sess.msgs.push({ role: 'assistant', content: rep }); saveSess();
   } catch (e) { w.textContent = '⚠️ ' + e.message; }
-  sendBtn.disabled = false;
+  btn.disabled = false;
 }
 </script>
 </body>
