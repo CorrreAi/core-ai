@@ -212,32 +212,32 @@ const TIERS = {
   founder: { name:'💠 FOUNDER',cls:'founder', bases:1, basec:1, basex:2, pros:3,  proc:3,  prox:3,  ultras:5,  ultrac:5,  ultrax:5,  code:4,  mix:10, photo:6,  song:20, ctx:60, mem:true,  boost:true  }
 };
 
-const MODELS = new Array(
-  new Array('bases',  'V1 Pulse • GPT-6 Luna',       'Скоростной движок OpenAI', 'Уровень 1 • Скорость'),
-  new Array('basec',  'V1 Swift • Claude Haiku 5.5', 'Лёгкий и живой слог Anthropic', ''),
-  new Array('basex',  'V1 Spark • Grok 4.20',        'Быстрый чат без душной морали', ''),
-  new Array('pros',   'V1 Pro • GPT-6.2 Sol',        'Мощный универсал OpenAI (2026)', 'Уровень 2 • Интеллект'),
-  new Array('proc',   'V1 Studio • Claude Sonnet 5.5','Эталон креатива и сильных текстов', ''),
-  new Array('prox',   'V1 Edge • Grok 4.3',          'Острый анализ от SpaceXAI', ''),
-  new Array('ultras', 'V1 Ultra • GPT-6.2 Deep',     'Максимальная глубина OpenAI', 'Уровень 3 • Флагманы'),
-  new Array('ultrac', 'V1 Apex • Claude 5.5 Max',    'Высший пилотаж Anthropic', ''),
-  new Array('ultrax', 'V1 Rebel • Grok 4.7',         'Флагман xAI с минимумом цензуры', ''),
-  new Array('code',   '💻 V1 Code • Code Engine',    'Программирование и мини-игры', 'Спец-режимы'),
-  new Array('mix',    '🔥 V1 Mix • Тройной синтез',  'GPT-6.2 + Claude 5.5 + Grok 4.7', '')
-);
+const MODELS = [
+  ['bases',  'V1 Pulse • GPT-6 Luna',       'Скоростной движок OpenAI', 'Уровень 1 • Скорость'],
+  ['basec',  'V1 Swift • Claude Haiku 5.5', 'Лёгкий и живой слог Anthropic', ''],
+  ['basex',  'V1 Spark • Grok 4.20',        'Быстрый чат без душной морали', ''],
+  ['pros',   'V1 Pro • GPT-6.2 Sol',        'Мощный универсал OpenAI (2026)', 'Уровень 2 • Интеллект'],
+  ['proc',   'V1 Studio • Claude Sonnet 5.5','Эталон креатива и сильных текстов', ''],
+  ['prox',   'V1 Edge • Grok 4.3',          'Острый анализ от SpaceXAI', ''],
+  ['ultras', 'V1 Ultra • GPT-6.2 Deep',     'Максимальная глубина OpenAI', 'Уровень 3 • Флагманы'],
+  ['ultrac', 'V1 Apex • Claude 5.5 Max',    'Высший пилотаж Anthropic', ''],
+  ['ultrax', 'V1 Rebel • Grok 4.7',         'Флагман xAI с минимумом цензуры', ''],
+  ['code',   '💻 V1 Code • Code Engine',    'Программирование и мини-игры', 'Спец-режимы'],
+  ['mix',    '🔥 V1 Mix • Тройной синтез',  'GPT-6.2 + Claude 5.5 + Grok 4.7', '']
+];
 
-const PACKS = new Array(
-  new Array('cyan','💠 Основатель (Founder)','1 990 ₽','🔥 Осталось 7 из 10 мест! Все фичи на 90 дн.: 6 500 ⚡ + память 60 сообщ. + мин. цены (Base 1–2⚡, Pro 3⚡, Ultra 5⚡, Mix 10⚡, Фото 6⚡, Песня 20⚡) + скидка 35%.','Основатель 90 дн. (6500 ⚡) — 1990 ₽'),
-  new Array('gold','👑 VIP-статус (30 дн.)','899 ₽','Все фичи младших пакетов: 2 500 ⚡ + память 60 сообщ. + низкие цены (Base 2–3⚡, Pro 4⚡, Ultra 7⚡, Mix 13⚡, Фото 8⚡) + скидка 25%.','VIP 30 дн. (2500 ⚡) — 899 ₽'),
-  new Array('','🎬 Студио (30 дн.)','549 ₽','1 400 ⚡ + память 40 сообщ. + Характер ИИ + Бустер фото + выгодный тариф (Base 3⚡, Pro 5⚡, Ultra 8⚡, Mix 15⚡, Фото 9⚡).','Студио 30 дн. (1400 ⚡) — 549 ₽'),
-  new Array('','🎨 Креатор (30 дн.)','349 ₽','750 ⚡ + память 32 сообщ. + промпт-бустер фото + Характер ИИ + цены (Base 3–4⚡, Pro 6⚡, Ultra 10⚡, Фото 10⚡).','Креатор 30 дн. (750 ⚡) — 349 ₽'),
-  new Array('','🎭 Персона (30 дн.)','229 ₽','420 ⚡ + память 24 сообщ. + открытие «Характера ИИ» в Настройках + скидка на запросы.','Персона 30 дн. (420 ⚡) — 229 ₽'),
-  new Array('dark','🔋 Стандарт','119 ₽','190 ⚡ (не сгорают) + память 16 сообщ. + снижение цен на все модели.','Стандарт (190 ⚡) — 119 ₽'),
-  new Array('dark','⚡ Лайт Старт (1 раз/мес)','50 ₽','70 ⚡ по цене кофе + память 16 сообщ. + снижение цен до базовых.','Лайт Старт (70 ⚡) — 50 ₽'),
-  new Array('dark','⚡ Докупка +150 ⚡','79 ₽','Пополнение баланса ⚡ без смены текущего статуса и памяти.','Докупка +150 ⚡ — 79 ₽'),
-  new Array('dark','⚡ Докупка +500 ⚡','199 ₽','Выгодное пополнение баланса ⚡ без сброса текущего тарифа.','Докупка +500 ⚡ — 199 ₽'),
-  new Array('dark','⚡ Докупка +1 500 ⚡','449 ₽','Максимальная докупка ⚡ с сохранением всех привилегий.','Докупка +1500 ⚡ — 449 ₽')
-);
+const PACKS = [
+  ['cyan','💠 Основатель (Founder)','1 990 ₽','🔥 Осталось 7 из 10 мест! Все фичи на 90 дн.: 6 500 ⚡ + память 60 сообщ. + мин. цены (Base 1–2⚡, Pro 3⚡, Ultra 5⚡, Mix 10⚡, Фото 6⚡, Песня 20⚡) + скидка 35%.','Основатель 90 дн. (6500 ⚡) — 1990 ₽'],
+  ['gold','👑 VIP-статус (30 дн.)','899 ₽','Все фичи младших пакетов: 2 500 ⚡ + память 60 сообщ. + низкие цены (Base 2–3⚡, Pro 4⚡, Ultra 7⚡, Mix 13⚡, Фото 8⚡) + скидка 25%.','VIP 30 дн. (2500 ⚡) — 899 ₽'],
+  ['','🎬 Студио (30 дн.)','549 ₽','1 400 ⚡ + память 40 сообщ. + Характер ИИ + Бустер фото + выгодный тариф (Base 3⚡, Pro 5⚡, Ultra 8⚡, Mix 15⚡, Фото 9⚡).','Студио 30 дн. (1400 ⚡) — 549 ₽'],
+  ['','🎨 Креатор (30 дн.)','349 ₽','750 ⚡ + память 32 сообщ. + промпт-бустер фото + Характер ИИ + цены (Base 3–4⚡, Pro 6⚡, Ultra 10⚡, Фото 10⚡).','Креатор 30 дн. (750 ⚡) — 349 ₽'],
+  ['','🎭 Персона (30 дн.)','229 ₽','420 ⚡ + память 24 сообщ. + открытие «Характера ИИ» в Настройках + скидка на запросы.','Персона 30 дн. (420 ⚡) — 229 ₽'],
+  ['dark','🔋 Стандарт','119 ₽','190 ⚡ (не сгорают) + память 16 сообщ. + снижение цен на все модели.','Стандарт (190 ⚡) — 119 ₽'],
+  ['dark','⚡ Лайт Старт (1 раз/мес)','50 ₽','70 ⚡ по цене кофе + память 16 сообщ. + снижение цен до базовых.','Лайт Старт (70 ⚡) — 50 ₽'],
+  ['dark','⚡ Докупка +150 ⚡','79 ₽','Пополнение баланса ⚡ без смены текущего статуса и памяти.','Докупка +150 ⚡ — 79 ₽'],
+  ['dark','⚡ Докупка +500 ⚡','199 ₽','Выгодное пополнение баланса ⚡ без сброса текущего тарифа.','Докупка +500 ⚡ — 199 ₽'],
+  ['dark','⚡ Докупка +1 500 ⚡','449 ₽','Максимальная докупка ⚡ с сохранением всех привилегий.','Докупка +1500 ⚡ — 449 ₽']
+];
 
 let curModel = 'bases', webOn = false, specMode = '', attImg = '', dailyVerifyTs = 0;
 let tier = localStorage.getItem('c_tier') || 'free';
@@ -255,19 +255,19 @@ document.getElementById('memIn').value = customMem;
 
 function toast(m) { const t = document.getElementById('toastBox'); t.textContent = m; t.style.display = 'block'; clearTimeout(window.tt); window.tt = setTimeout(() => t.style.display = 'none', 3200); }
 function getT() { if (tierUntil > 0 && Date.now() > tierUntil) { tier = 'free'; tierUntil = 0; localStorage.setItem('c_tier','free'); localStorage.setItem('c_until','0'); } return TIERS[tier] || TIERS.free; }
-function closeSheets() { new Array('modelSheet','toolsSheet','histSheet','artSheet').forEach(id => document.getElementById(id).classList.remove('open')); }
+function closeSheets() { ['modelSheet','toolsSheet','histSheet','artSheet'].forEach(id => document.getElementById(id).classList.remove('open')); }
 
 function openModels() {
   const t = getT(), box = document.getElementById('modelsList'); box.textContent = '';
   MODELS.forEach(m => {
-    if (m.at(3)) {
+    if (m[3]) {
       const sep = document.createElement('div');
       sep.style.cssText = 'font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin:8px 2px 4px;padding-bottom:4px;border-bottom:1px solid var(--border);';
-      sep.textContent = m.at(3); box.appendChild(sep);
+      sep.textContent = m[3]; box.appendChild(sep);
     }
-    const b = document.createElement('button'); b.className = 'sheet-item' + (m.at(0) === curModel ? ' active' : '');
-    b.innerHTML = '<div><b>' + m.at(1) + '</b><div style="font-size:11px;color:var(--muted);">' + m.at(2) + '</div></div><span class="tag">' + t[m.at(0)] + ' ⚡</span>';
-    b.onclick = () => { curModel = m.at(0); updateUI(); closeSheets(); };
+    const b = document.createElement('button'); b.className = 'sheet-item' + (m[0] === curModel ? ' active' : '');
+    b.innerHTML = '<div><b>' + m[1] + '</b><div style="font-size:11px;color:var(--muted);">' + m[2] + '</div></div><span class="tag">' + t[m[0]] + ' ⚡</span>';
+    b.onclick = () => { curModel = m[0]; updateUI(); closeSheets(); };
     box.appendChild(b);
   });
   document.getElementById('modelSheet').classList.add('open');
@@ -278,8 +278,8 @@ function updateUI() {
   document.getElementById('energyDisplay').textContent = '⚡ ' + energy;
   const hb = document.getElementById('headerTierBadge');
   hb.textContent = t.name; hb.className = 'tier-pill ' + t.cls;
-  const mObj = MODELS.find(x => x.at(0) === curModel) || MODELS.at(0);
-  document.getElementById('curModelTitle').textContent = mObj.at(1) + ' (' + t[curModel] + '⚡)';
+  const mObj = MODELS.find(x => x[0] === curModel) || MODELS[0];
+  document.getElementById('curModelTitle').textContent = mObj[1] + ' (' + t[curModel] + '⚡)';
   document.getElementById('costPhoto').textContent = t.photo + ' ⚡';
   document.getElementById('costSong').textContent = t.song + ' ⚡';
   const exp = document.getElementById('tierInfo');
@@ -296,12 +296,12 @@ function updateUI() {
 
   const sBox = document.getElementById('shopBox'); sBox.textContent = '';
   PACKS.forEach(p => {
-    const c = document.createElement('div'); c.className = 'card ' + p.at(0);
-    c.innerHTML = '<h3><span>' + p.at(1) + '</span><span class="tag">' + p.at(2) + '</span></h3><p>' + p.at(3) + '</p>';
-    const b = document.createElement('button'); b.className = 'btn ' + p.at(0); b.textContent = 'Оформить';
+    const c = document.createElement('div'); c.className = 'card ' + p[0];
+    c.innerHTML = '<h3><span>' + p[1] + '</span><span class="tag">' + p[2] + '</span></h3><p>' + p[3] + '</p>';
+    const b = document.createElement('button'); b.className = 'btn ' + p[0]; b.textContent = 'Оформить';
     b.onclick = () => {
       goTab('settings');
-      document.getElementById('mailtoBtn').href = 'mailto:' + WORK_EMAIL + '?subject=' + encodeURIComponent('Заказ Core AI: ' + p.at(4)) + '&body=' + encodeURIComponent('Привет! Хочу оформить: ' + p.at(4) + '\nМой код в приложении: ' + myRef);
+      document.getElementById('mailtoBtn').href = 'mailto:' + WORK_EMAIL + '?subject=' + encodeURIComponent('Заказ Core AI: ' + p[4]) + '&body=' + encodeURIComponent('Привет! Хочу оформить: ' + p[4] + '\nМой код в приложении: ' + myRef);
       toast('👇 Напиши на ' + WORK_EMAIL + ' или жми кнопку письма');
     };
     c.appendChild(b); sBox.appendChild(c);
@@ -312,7 +312,7 @@ updateUI();
 function toggleWeb() { webOn = !webOn; specMode = ''; updateUI(); closeSheets(); }
 function setSpecialMode(m) { specMode = (specMode === m) ? '' : m; webOn = false; updateUI(); closeSheets(); document.getElementById('prompt').focus(); }
 function onAttach(e) {
-  const f = e.target.files.item(0); if (!f) return;
+  const f = e.target.files[0]; if (!f) return;
   if (f.size > 4 * 1024 * 1024) return toast('⚠️ Макс. размер фото 4 МБ');
   const r = new FileReader(); r.onload = () => { attImg = r.result; updateUI(); }; r.readAsDataURL(f);
 }
@@ -320,7 +320,7 @@ function copyEmail() { navigator.clipboard?.writeText(WORK_EMAIL); toast('📋 �
 
 function setWall(w) {
   localStorage.setItem('c_wall', w);
-  new Array('dark','cyber','forest','meimei').forEach(id => document.getElementById('w-' + id).classList.toggle('active', id === w));
+  ['dark','cyber','forest','meimei'].forEach(id => document.getElementById('w-' + id).classList.toggle('active', id === w));
   const b = document.body;
   if (w === 'cyber') b.style.backgroundImage = 'linear-gradient(rgba(8,9,13,0.68),rgba(8,9,13,0.78)),url("https://pexels.com")';
   else if (w === 'forest') b.style.backgroundImage = 'linear-gradient(rgba(8,9,13,0.65),rgba(8,9,13,0.78)),url("https://pexels.com")';
@@ -334,11 +334,11 @@ function toggleMusic() {
   const btn = document.getElementById('musicBtn');
   if (mOn) { clearInterval(atmr); if (actx) actx.close(); mOn = false; btn.style.color = ''; return; }
   actx = new (window.AudioContext || window.webkitAudioContext)();
-  const chords = new Array(new Array(174.61,220.00,261.63), new Array(164.81,196.00,246.94), new Array(146.83,174.61,220.00), new Array(130.81,164.81,196.00));
+  const chords = [[174.61,220.00,261.63],[164.81,196.00,246.94],[146.83,174.61,220.00],[130.81,164.81,196.00]];
   let step = 0;
   function playChord() {
     if (!actx) return;
-    chords.at(step % chords.length).forEach(freq => {
+    chords[step % chords.length].forEach(freq => {
       const o = actx.createOscillator(), g = actx.createGain();
       o.type = 'triangle'; o.frequency.value = freq;
       g.gain.setValueAtTime(0.001, actx.currentTime);
@@ -360,7 +360,7 @@ function uniqueChatName(rawName) {
 }
 function getSess() {
   let s = sessions.find(x => x.id === activeSid);
-  if (!s) { s = { id: 's_' + Date.now(), title: uniqueChatName('Новый чат'), msgs: new Array() }; sessions.unshift(s); activeSid = s.id; saveSess(); }
+  if (!s) { s = { id: 's_' + Date.now(), title: uniqueChatName('Новый чат'), msgs: [] }; sessions.unshift(s); activeSid = s.id; saveSess(); }
   return s;
 }
 function saveSess() { localStorage.setItem('c_sess', JSON.stringify(sessions)); localStorage.setItem('c_sid', activeSid); }
@@ -379,7 +379,7 @@ function renderChat() {
 }
 function newChat() {
   const name = prompt('Название нового чата:', 'Чат'); if (name === null) return;
-  const s = { id: 's_' + Date.now(), title: uniqueChatName(name), msgs: new Array() };
+  const s = { id: 's_' + Date.now(), title: uniqueChatName(name), msgs: [] };
   sessions.unshift(s); activeSid = s.id; saveSess(); renderChat(); closeSheets();
 }
 function openHist() {
@@ -398,7 +398,7 @@ function openHist() {
 }
 renderChat();
 
-function goTab(name) { new Array('chat','shop','bonus','settings').forEach(t => { document.getElementById('tab-' + t).classList.toggle('active', t === name); document.getElementById('nav-' + t).classList.toggle('active', t === name); }); }
+function goTab(name) { ['chat','shop','bonus','settings'].forEach(t => { document.getElementById('tab-' + t).classList.toggle('active', t === name); document.getElementById('nav-' + t).classList.toggle('active', t === name); }); }
 function verifyStep(a) { dailyVerifyTs = Date.now(); toast('⏳ Проверка: ' + a + ' (подожди 5 сек и жми Забрать)'); }
 async function shareDaily() {
   const txt = '🔥 Core AI — GPT-6.2 Sol, Claude 5.5, Grok 4.7, поиск в сети и генератор песен без VPN: ' + location.href;
@@ -426,25 +426,25 @@ function openAdmin() {
   if (prompt('Пароль:') !== ADMIN_PASS) return toast('❌ Неверный пароль');
   document.getElementById('adminBox').style.display = 'block';
   const box = document.getElementById('adminList'); box.textContent = '';
-  const btns = new Array(
-    new Array('Вкл/Выкл 💠 Founder', () => { setTier(tier === 'founder' ? 'free' : 'founder', tier === 'founder' ? 0 : 90); updateUI(); }),
-    new Array('+500 ⚡ себе', () => { energy += 500; localStorage.setItem('c_en', energy); updateUI(); }),
-    new Array('Код: Основатель (6500⚡)', () => genCode('FND')), new Array('Код: VIP 30д (2500⚡)', () => genCode('VIP')),
-    new Array('Код: VIP 14д (300⚡)', () => genCode('VIP14')), new Array('Код: Студио (1400⚡)', () => genCode('STD')),
-    new Array('Код: Креатор (750⚡)', () => genCode('CRT')), new Array('Код: Персона (420⚡)', () => genCode('PRS')),
-    new Array('Код: Персона 7д (120⚡)', () => genCode('PRS7')), new Array('Код: +50 ⚡ (друг)', () => genCode('50')),
-    new Array('Код: +150 ⚡', () => genCode('150')), new Array('Код: +500 ⚡', () => genCode('500')), new Array('Код: +1500 ⚡', () => genCode('1500'))
-  );
-  btns.forEach(x => { const b = document.createElement('button'); b.className = 'btn dark'; b.textContent = x.at(0); b.onclick = x.at(1); box.appendChild(b); });
+  const btns = [
+    ['Вкл/Выкл 💠 Founder', () => { setTier(tier === 'founder' ? 'free' : 'founder', tier === 'founder' ? 0 : 90); updateUI(); }],
+    ['+500 ⚡ себе', () => { energy += 500; localStorage.setItem('c_en', energy); updateUI(); }],
+    ['Код: Основатель (6500⚡)', () => genCode('FND')], ['Код: VIP 30д (2500⚡)', () => genCode('VIP')],
+    ['Код: VIP 14д (300⚡)', () => genCode('VIP14')], ['Код: Студио (1400⚡)', () => genCode('STD')],
+    ['Код: Креатор (750⚡)', () => genCode('CRT')], ['Код: Персона (420⚡)', () => genCode('PRS')],
+    ['Код: Персона 7д (120⚡)', () => genCode('PRS7')], ['Код: +50 ⚡ (друг)', () => genCode('50')],
+    ['Код: +150 ⚡', () => genCode('150')], ['Код: +500 ⚡', () => genCode('500')], ['Код: +1500 ⚡', () => genCode('1500')]
+  ];
+  btns.forEach(x => { const b = document.createElement('button'); b.className = 'btn dark'; b.textContent = x[0]; b.onclick = x[1]; box.appendChild(b); });
 }
 
 function usePromo() {
   const c = document.getElementById('promoIn').value.trim().toUpperCase();
   if (!c || usedCodes.includes(c)) return toast('❌ Код неверный или использован');
   const p = c.split('-');
-  if (p.length !== 4 || p.at(0) !== 'CORE' || chk(p.at(0) + '-' + p.at(1) + '-' + p.at(2)) !== p.at(3)) return toast('❌ Недействительный код');
+  if (p.length !== 4 || p[0] !== 'CORE' || chk(p[0] + '-' + p[1] + '-' + p[2]) !== p[3]) return toast('❌ Недействительный код');
   usedCodes.push(c); localStorage.setItem('c_codes', JSON.stringify(usedCodes));
-  const k = p.at(1);
+  const k = p[1];
   if (k === 'FND') { setTier('founder', 90); energy += 6500; }
   else if (k === 'VIP') { setTier('vip', 30); energy += 2500; }
   else if (k === 'VIP14') { setTier('vip', 14); energy += 300; }
@@ -481,7 +481,7 @@ async function apiLLM(url, mod, msgs, tmp) {
     body: JSON.stringify({ model: mod, messages: msgs, temperature: tmp })
   });
   const d = await r.json(); if (!r.ok) throw new Error(d?.error?.message || 'Ошибка API');
-  return d.choices.at(0).message.content.trim();
+  return d.choices[0].message.content.trim();
 }
 
 async function sendMsg() {
@@ -500,13 +500,13 @@ async function sendMsg() {
     let p = mode === 'photo' ? txt : txt.slice(5).trim(); btn.disabled = true;
     const w = addMsg('🎨 Рисую FLUX 3.1...', false, false);
     try {
-      if (t.boost) p = await apiLLM(url, 'openai/gpt-6-luna', new Array({ role: 'user', content: 'Translate into detailed English image prompt only: ' + p }), 0.7);
+      if (t.boost) p = await apiLLM(url, 'openai/gpt-6-luna', [{ role: 'user', content: 'Translate into detailed English image prompt only: ' + p }], 0.7);
       const r = await fetch(url + '/images/generations', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
         body: JSON.stringify({ model: 'black-forest-labs/flux-3-1-image', prompt: p, n: 1, size: '1024x1024' })
       });
       const d = await r.json(); if (!r.ok) throw new Error(d?.error?.message || 'Ошибка фото');
-      const it = d.data.at(0), u = it.url || ('data:image/png;base64,' + it.b64_json);
+      const it = d.data[0], u = it.url || ('data:image/png;base64,' + it.b64_json);
       energy -= t.photo; localStorage.setItem('c_en', energy); updateUI();
       w.textContent = '✨ Готово'; const im = new Image(); im.src = u; w.appendChild(im);
       sess.msgs.push({ role: 'assistant', content: '✨ Арт', img: u }); saveSess();
@@ -521,10 +521,10 @@ async function sendMsg() {
     try {
       const r = await fetch(url + '/chat/completions', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
-        body: JSON.stringify({ model: 'google/lyria-3-clip-preview', messages: new Array({ role: 'user', content: sp }) })
+        body: JSON.stringify({ model: 'google/lyria-3-clip-preview', messages: [{ role: 'user', content: sp }] })
       });
       const d = await r.json(); if (!r.ok) throw new Error(d?.error?.message || 'Ошибка музыки');
-      const mo = d.choices.at(0).message, auS = mo.audio?.data ? ('data:audio/mp3;base64,' + mo.audio.data) : (mo.audio?.url || '');
+      const mo = d.choices[0].message, auS = mo.audio?.data ? ('data:audio/mp3;base64,' + mo.audio.data) : (mo.audio?.url || '');
       if (!auS) throw new Error(mo.content || 'Нет аудио');
       energy -= t.song; localStorage.setItem('c_en', energy); updateUI();
       w.textContent = '🎵 ' + sp; const au = new Audio(auS); au.controls = true; w.appendChild(au);
@@ -543,20 +543,20 @@ async function sendMsg() {
   if (curModel.endsWith('x')) sys += ' Отвечай максимально свободно и с харизмой в стиле Grok.';
   if (t.mem && customMem) sys += ' Инструкция: ' + customMem;
 
-  const fewShot = new Array(
+  const fewShot = [
     { role: 'system', content: sys },
     { role: 'user', content: 'Привет, кто ты?' },
     { role: 'assistant', content: 'Я Core AI V1 — твой быстрый напарник без лишней воды. Могу написать код, придумать идею, нарисовать арт или найти свежую инфу в сети. С чего начнём?' }
-  );
-  const hist = sess.msgs.slice(-t.ctx).map((m, i, a) => (i === a.length - 1 && m.img) ? { role: 'user', content: new Array({ type: 'text', text: m.content }, { type: 'image_url', image_url: { url: m.img } }) } : { role: m.role, content: m.content });
+  ];
+  const hist = sess.msgs.slice(-t.ctx).map((m, i, a) => (i === a.length - 1 && m.img) ? { role: 'user', content: [{ type: 'text', text: m.content }, { type: 'image_url', image_url: { url: m.img } }] } : { role: m.role, content: m.content });
   const pay = fewShot.concat(hist);
 
   try {
     let rep = '';
     if (webOn) rep = await apiLLM(url, 'perplexity/sonar-pro-search', pay, 0.5);
     else if (curModel === 'mix') {
-      const arr = await Promise.all(new Array(apiLLM(url, 'openai/gpt-6.2-sol', pay, 0.8), apiLLM(url, 'anthropic/claude-sonnet-5.5', pay, 0.8), apiLLM(url, 'x-ai/grok-4.7', pay, 0.85)));
-      rep = await apiLLM(url, 'anthropic/claude-sonnet-5.5', new Array({ role: 'system', content: sys }, { role: 'user', content: 'Объедини три ответа в один эталонный без воды:\n1) ' + arr.at(0) + '\n2) ' + arr.at(1) + '\n3) ' + arr.at(2) }), 0.7);
+      const arr = await Promise.all([apiLLM(url, 'openai/gpt-6.2-sol', pay, 0.8), apiLLM(url, 'anthropic/claude-sonnet-5.5', pay, 0.8), apiLLM(url, 'x-ai/grok-4.7', pay, 0.85)]);
+      rep = await apiLLM(url, 'anthropic/claude-sonnet-5.5', [{ role: 'system', content: sys }, { role: 'user', content: 'Объедини три ответа в один эталонный без воды:\n1) ' + arr[0] + '\n2) ' + arr[1] + '\n3) ' + arr[2] }], 0.7);
     } else {
       const mp = { bases:'openai/gpt-6-luna', basec:'anthropic/claude-haiku-5.5', basex:'x-ai/grok-4.20', pros:'openai/gpt-6.2-sol', proc:'anthropic/claude-sonnet-5.5', prox:'x-ai/grok-4.3', ultras:'openai/gpt-6.2-sol', ultrac:'anthropic/claude-sonnet-5.5', ultrax:'x-ai/grok-4.7', code:'anthropic/claude-sonnet-5.5' };
       rep = await apiLLM(url, mp[curModel], pay, curModel === 'code' ? 0.2 : 0.85);
