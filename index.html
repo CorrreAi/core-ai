@@ -500,7 +500,7 @@ async function sendMsg() {
     let p = mode === 'photo' ? txt : txt.slice(5).trim(); btn.disabled = true;
     const w = addMsg('🎨 Рисую FLUX 3.1...', false, false);
     try {
-      if (t.boost) p = await apiLLM(url, 'openai/gpt-6-luna', new Array({ role: 'user', content: 'Translate into detailed English image prompt only: ' + p }], 0.7);
+      if (t.boost) p = await apiLLM(url, 'openai/gpt-6-luna', new Array({ role: 'user', content: 'Translate into detailed English image prompt only: ' + p }), 0.7);
       const r = await fetch(url + '/images/generations', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
         body: JSON.stringify({ model: 'black-forest-labs/flux-3-1-image', prompt: p, n: 1, size: '1024x1024' })
