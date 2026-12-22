@@ -413,7 +413,8 @@ function openAdmin() {
     ['Код: VIP 14д (300⚡)', () => genCode('VIP14')], ['Код: Студио (1400⚡)', () => genCode('STD')],
     ['Код: Креатор (750⚡)', () => genCode('CRT')], ['Код: Персона (420⚡)', () => genCode('PRS')],
     ['Код: Персона 7д (120⚡)', () => genCode('PRS7')], ['Код: +50 ⚡ (друг)', () => genCode('50')],
-    ['Код: +150 ⚡', () => genCode('150')], ['Код: +500 ⚡', () => genCode('500')], ['Код: +1500 ⚡', () => genCode('1500')]
+    ['Код: +150 ⚡', () => genCode('150')], ['Код: +500 ⚡', () => genCode('500')], ['Код: +1500 ⚡', () => genCode('1500')],
+        ['🎁 Код на ЛЮБОЕ число ⚡', () => { const n = prompt('Сколько ⚡ выдать?', '52'); if (n && !isNaN(parseInt(n))) genCode(String(parseInt(n))); }]
   ];
   btns.forEach(x => { const b = document.createElement('button'); b.className = 'btn dark'; b.textContent = x[0]; b.onclick = x[1]; box.appendChild(b); });
 }
