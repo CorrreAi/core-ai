@@ -152,15 +152,6 @@
 <div class="tab-view" id="tab-settings">
   <div class="scroll-page">
     <div class="card">
-      <h3><span>🎨 Цветовая тема</span></h3>
-      <div class="wall-grid">
-        <div class="wall-item active" id="w-dark" onclick="setWall('dark')">🌑 Минимал</div>
-        <div class="wall-item" id="w-cyber" onclick="setWall('cyber')">🌆 Неон</div>
-        <div class="wall-item" id="w-forest" onclick="setWall('forest')">🌲 Изумруд</div>
-        <div class="wall-item" id="w-meimei" onclick="setWall('meimei')">🌅 Закат</div>
-      </div>
-    </div>
-    <div class="card">
       <h3><span>🚀 Скоро в Core AI</span></h3>
       <p>• <b>Видео-генератор</b> (Grok Imagine Video 1.5 / Sora)<br>• <b>3D-генератор</b> (Tripo / Meshy — 3D-модели для игр)</p>
       <button class="btn dark" onclick="toast('🔥 Голос учтён!')">Жду обновление</button>
@@ -317,18 +308,6 @@ function onAttach(e) {
   const r = new FileReader(); r.onload = () => { attImg = r.result; updateUI(); }; r.readAsDataURL(f);
 }
 function copyEmail() { navigator.clipboard?.writeText(WORK_EMAIL); toast('📋 Почта ' + WORK_EMAIL + ' скопирована!'); }
-
-function setWall(w) {
-  localStorage.setItem('c_wall', w);
-  ['dark','cyber','forest','meimei'].forEach(id => document.getElementById('w-' + id).classList.toggle('active', id === w));
-  const b = document.body;
-  if (w === 'cyber') b.style.backgroundImage = 'linear-gradient(rgba(8,9,13,0.62),rgba(8,9,13,0.75)),url("https://unsplash.com")';
-  else if (w === 'forest') b.style.backgroundImage = 'linear-gradient(rgba(8,9,13,0.58),rgba(8,9,13,0.75)),url("https://unsplash.com")';
-  else if (w === 'meimei') b.style.backgroundImage = 'linear-gradient(rgba(8,9,13,0.55),rgba(8,9,13,0.75)),url("https://unsplash.com")';
-  else b.style.backgroundImage = 'radial-gradient(circle at top, #181d2c, #08090d)';
-}
-setWall(localStorage.getItem('c_wall') || 'dark');
-
 let actx = null, atmr = null, mOn = false;
 function toggleMusic() {
   const btn = document.getElementById('musicBtn');
