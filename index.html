@@ -110,6 +110,12 @@
 
 <div class="tab-view active" id="tab-chat">
   <div id="chat"></div>
+  <div style="display:flex;gap:6px;padding:6px 12px 2px;overflow-x:auto;scrollbar-width:none;">
+  <button onclick="specMode='';webOn=false;updateUI()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:#fff;padding:6px 12px;border-radius:14px;font-size:12px;font-weight:700;white-space:nowrap;">💬 Чат</button>
+  <button onclick="setSpecialMode('photo')" style="background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);color:#6ee7b7;padding:6px 12px;border-radius:14px;font-size:12px;font-weight:700;white-space:nowrap;">🎨 Фото</button>
+  <button onclick="setSpecialMode('song')" style="background:rgba(139,92,246,0.14);border:1px solid rgba(139,92,246,0.35);color:#c4b5fd;padding:6px 12px;border-radius:14px;font-size:12px;font-weight:700;white-space:nowrap;">🎵 Песня</button>
+  <button onclick="toggleWeb()" style="background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.35);color:#93c5fd;padding:6px 12px;border-radius:14px;font-size:12px;font-weight:700;white-space:nowrap;">🌐 Поиск</button>
+</div>
   <div class="composer">
     <div class="active-mode-bar" id="modeBar"></div>
     <div class="pill-box">
@@ -296,10 +302,17 @@ function updateUI() {
       toast('👇 Напиши на ' + WORK_EMAIL + ' или жми кнопку письма');
     };
     c.appendChild(b); sBox.appendChild(c);
-  });
+ });
+  const pr = document.getElementById('prompt');
+  if (specMode === 'photo') pr.placeholder = '🎨 Опиши картинку для генерации...';
+  else if (specMode === 'song') pr.placeholder = '🎵 О чём сочинить песню?...';
+  else if (webOn) pr.placeholder = '🌐 Что найти в интернете?...';
+  else pr.placeholder = 'Сообщение Core AI...';
 }
 updateUI();
 
+
+    
 function toggleWeb() { webOn = !webOn; specMode = ''; updateUI(); closeSheets(); }
 function setSpecialMode(m) { specMode = (specMode === m) ? '' : m; webOn = false; updateUI(); closeSheets(); document.getElementById('prompt').focus(); }
 function onAttach(e) {
