@@ -66,6 +66,13 @@
     </div>
     <input class="inp" id="custSt" style="display:none" placeholder="Опишите свой фон (например: на песке у моря)...">
     <div class="lbl">3. Что за товар?</div>
+        <div class="lbl">3. Фото вашего товара (по желанию)</div>
+    <input type="file" id="pFile" accept="image/*" hidden onchange="onProdImg(event)">
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn soft" style="padding:9px;font-size:12.5px" onclick="document.getElementById('pFile').click()">+ Загрузить фото с телефона</button>
+      <button class="btn soft" id="clrPBtn" style="display:none;width:auto;padding:9px 12px;color:#f87171" onclick="clrProdImg()">✕</button>
+    </div>
+    <img id="pPrev" style="display:none;max-height:140px;object-fit:contain;border-radius:10px;border:1px solid var(--bd2)">
     <input class="inp" id="prodName" placeholder="Например: чёрные беспроводные наушники в кейсе">
     <button class="btn" id="btnP" onclick="genPhoto()">Сгенерировать фото (<span id="pCost">18</span> ⚡)</button>
     <div class="res" id="resP"></div>
@@ -164,22 +171,33 @@ async function callAI(model,messages,temp=0.7){
   const d=await r.json();if(!r.ok)throw new Error(d?.error?.message||'Ошибка API');return d.choices?.at(0)?.message?.content||'';
 }
 
+let prodImg = null;
+function onProdImg(e){
+  const f=e.target.files.item(0); if(!f)return;
+  if(f.size>4*1024*1024)return toast('Файл больше 4 МБ');
+  const r=new FileReader();
+  r.onload=()=>{prodImg=r.result;const im=document.getElementById('pPrev');im.src=prodImg;im.style.display='block';document.getElementById('clrPBtn').style.display='block';};
+  r.readAsDataURL(f);
+}
+function clrProdImg(){prodImg=null;document.getElementById('pFile').value='';document.getElementById('pPrev').style.display='none';document.getElementById('clrPBtn').style.display='none';}
+
 async function genPhoto(){
   const prod=document.getElementById('prodName').value.trim(), t=TIERS[tr]||TIERS.free, box=document.getElementById('resP'), btn=document.getElementById('btnP');
-  if(!prod)return toast('Введите название товара');
+  if(!prod && !prodImg)return toast('Опишите товар или загрузите его фото');
   if(en<t.ph)return toast('Недостаточно энергии: нужно '+t.ph+' ⚡');
   const bg=(st==='custom')?(document.getElementById('custSt').value.trim()||'commercial studio background'):STYLES[st];
-  btn.disabled=1; box.style.display='block'; box.textContent='Создаём студийный кадр FLUX 3.1...';
+  btn.disabled=1; box.style.display='block'; box.textContent=prodImg?'Переносим ваш товар на студийный фон...':'Создаём студийный кадр FLUX 3.1...';
   try{
-    const enPrompt=await callAI('openai/gpt-6-luna',[{role:'user',content:'Write a concise English FLUX image prompt for commercial product photography. Product: '+prod+'. Background/Style: '+bg+'. Add 8k, photorealistic, sharp focus, no text/watermarks. Output prompt only.'}],0.6);
-    const r=await fetch(URL+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify({model:'black-forest-labs/flux-3-1-image',messages:[{role:'user',content:enPrompt}],modalities:['image','text']})});
+    const task=prodImg?('Keep the exact product from the attached photo unchanged, replace the background with: '+bg+'. Product details: '+(prod||'item on photo')):'Write a concise English FLUX image prompt for commercial product photography. Product: '+prod+'. Background/Style: '+bg+'. Add 8k, photorealistic, sharp focus, no text/watermarks. Output prompt only.';
+    const enPrompt=prodImg?task:await callAI('openai/gpt-6-luna',[{role:'user',content:task}],0.6);
+    const msgContent=prodImg?[{type:'text',text:enPrompt},{type:'image_url',image_url:{url:prodImg}}]:enPrompt;
+    const r=await fetch(URL+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify({model:'black-forest-labs/flux-3-1-image',messages:[{role:'user',content:msgContent}],modalities:['image','text']})});
     const d=await r.json();const m=d.choices?.at(0)?.message;if(!m)throw new Error('Запрос отклонён фильтром безопасности');
     const u=m.images?.at(0)?.image_url?.url||m.images?.at(0)?.url||'';if(!u)throw new Error('Фото не получено');
     en-=t.ph;localStorage.setItem('c_en',en);ui();
     box.textContent='Готово ('+mp+'):'; const im=new Image();im.src=u;box.appendChild(im);
   }catch(e){box.textContent=e.message;}btn.disabled=0;
 }
-
 async function genSeo(){
   const prod=document.getElementById('seoProd').value.trim(), t=TIERS[tr]||TIERS.free, box=document.getElementById('resS'), btn=document.getElementById('btnS');
   if(!prod)return toast('Опишите товар');
