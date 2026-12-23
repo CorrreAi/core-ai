@@ -63,7 +63,7 @@
 <header>
   <button class="ibtn" onclick="drw(1)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h16"/></svg></button>
   <button class="mpill" onclick="openMod()"><svg style="color:#34d399;width:15px;height:15px" viewBox="0 0 24 24"><path d="M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8z"/></svg><span id="mLbl">V1 Pulse • GPT-6 Luna</span><svg style="width:14px;height:14px;color:var(--mut)" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-  <div class="epill" onclick="go('shop')"><span id="tTag">FREE</span> • <span id="eVal">30</span> ⚡</div>
+  <div class="epill" onclick="go('shop')"><span id="tTag">FREE</span> • <span id="eVal">30</span> <svg style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div>
 </header>
 
 <div class="view active" id="v-chat">
@@ -76,9 +76,9 @@
   </div>
   <div class="mstrip">
     <button class="mchip active" id="c-chat" onclick="setM('chat')"><svg style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Чат</button>
-    <button class="mchip" id="c-photo" onclick="setM('photo')"><svg style="width:14px;height:14px" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> Фото</button>
-    <button class="mchip" id="c-song" onclick="setM('song')"><svg style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Песня</button>
-    <button class="mchip" id="c-web" onclick="togWeb()"><svg style="width:14px;height:14px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg> Поиск</button>
+    <button class="mchip" id="c-photo" onclick="setM('photo')"><svg style="width:14px;height:14px" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> Фото <span id="pCost" style="opacity:.75">18</span></button>
+    <button class="mchip" id="c-song" onclick="setM('song')"><svg style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Песня <span id="sCost" style="opacity:.75">35</span></button>
+    <button class="mchip" id="c-web" onclick="togWeb()"><svg style="width:14px;height:14px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg> Поиск +10</button>
   </div>
   <div class="comp">
     <div class="att" id="attBar"><span id="attName" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Файл</span><button onclick="clrAtt()" style="background:none;border:none;color:#f87171;font-weight:800;cursor:pointer">Убрать</button></div>
@@ -118,7 +118,7 @@
 <div class="ov" id="mMod" onclick="if(event.target===this)this.classList.remove('open')"><div class="sh"><div style="font-size:15px;font-weight:800;margin-bottom:4px">Выбор движка Core AI V1</div><div id="mList" style="display:flex;flex-direction:column;gap:8px"></div></div></div>
 <div class="drw" id="drw" onclick="if(event.target===this)drw(0)"><div class="dpan"><button class="btn" onclick="newChat()">+ Новый диалог</button><div style="font-size:11.5px;color:var(--mut);font-weight:700">История чатов</div><div id="hList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div><div style="font-size:11px;color:var(--mut);text-align:center">Core AI V1 • Версия сайта 1.2</div></div></div>
 <script>
-const KEY = 'ТВОЙ_КЛЮЧ';
+const KEY = 'sk-P1wGLyjLjQ6ut7Qn-vc6qklJM48ytmwD';
 const URL = 'https://routerai.ru';
 const PASS = '436829';
 const MAIL = 'coreai@inbox.ru';
