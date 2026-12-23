@@ -117,7 +117,15 @@
 
 <div class="ov" id="mMod" onclick="if(event.target===this)this.classList.remove('open')"><div class="sh"><div style="font-size:15px;font-weight:800;margin-bottom:4px">Выбор движка Core AI V1</div><div id="mList" style="display:flex;flex-direction:column;gap:8px"></div></div></div>
 <div class="drw" id="drw" onclick="if(event.target===this)drw(0)"><div class="dpan"><button class="btn" onclick="newChat()">+ Новый диалог</button><div style="font-size:11.5px;color:var(--mut);font-weight:700">История чатов</div><div id="hList" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div><div style="font-size:11px;color:var(--mut);text-align:center">Core AI V1 • Версия сайта 1.2</div></div></div>
-<script>
+<div class="ov" id="payMod" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="sh">
+    <div style="font-size:16px;font-weight:800" id="payTitle">Оформление тарифа</div>
+    <p style="font-size:13px;color:var(--mut);line-height:1.5">1. Нажмите кнопку ниже, чтобы написать на рабочую почту <b>coreai@inbox.ru</b>.<br>2. В ответ мы вышлем реквизиты СБП и после оплаты сразу пришлём персональный промокод активации <b>CORE-...</b>.<br>3. Введите код во вкладке «Бонусы» — тариф и энергия начислятся мгновенно.</p>
+    <button class="btn" id="payGo">Написать на coreai@inbox.ru</button>
+    <button class="btn soft" onclick="document.getElementById('payMod').classList.remove('open')">Закрыть</button>
+  </div>
+</div>
+  <script>
 const KEY = 'sk-P1wGLyjLjQ6ut7Qn-vc6qklJM48ytmwD';
 const URL = 'https://routerai.ru';
 const PASS = '436829';
@@ -175,6 +183,9 @@ function ui(){
   ['chat','photo','song'].forEach(k=>document.getElementById('c-'+k).classList.toggle('active',sm===k&&!web));
   document.getElementById('c-web').classList.toggle('active',!!web);
   const p=document.getElementById('prompt');
+    document.getElementById('pCost').textContent=t.photo;
+  document.getElementById('sCost').textContent=t.song;
+
   p.placeholder=web?'Что найти в интернете через Perplexity?...':(sm==='photo'?'Опишите картинку для генерации...':(sm==='song'?'О чём сочинить песню?...':'Сообщение Core AI...'));
 }
 function setM(m){sm=m;web=0;ui();} function togWeb(){web=web?0:1;if(web)sm='chat';ui();}
@@ -297,6 +308,16 @@ function adm(){
   b.appendChild(mkBtn('Код на ЛЮБОЕ число ⚡','btn',()=>{const n=prompt('Сколько ⚡?','50');if(n&&!isNaN(parseInt(n)))gen(String(parseInt(n)));}));
 }
 
+function openPay(name, price){
+  document.getElementById('payTitle').textContent = name + ' (' + price + ')';
+  document.getElementById('payGo').onclick = () => {
+    navigator.clipboard?.writeText(MAIL);
+    toast('Почта ' + MAIL + ' скопирована');
+    location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Покупка Core AI: ' + name + ' (' + price + ')');
+  };
+  document.getElementById('payMod').classList.add('open');
+}
+
 PACKS.forEach(p=>{
   const d=document.createElement('div');d.className='box';
   const top=document.createElement('div');top.style.cssText='display:flex;justify-content:space-between;font-weight:800';
@@ -304,7 +325,7 @@ PACKS.forEach(p=>{
   const t2=document.createElement('span');t2.style.color='#34d399';t2.textContent=p.at(1);
   top.append(t1,t2);
   const desc=document.createElement('p');desc.style.cssText='font-size:13px;color:var(--mut)';desc.textContent=p.at(2);
-  d.append(top,desc,mkBtn('Купить (СБП / Почта)','btn',()=>{navigator.clipboard?.writeText(MAIL);toast('Почта '+MAIL+' скопирована!');}));
+  d.append(top,desc,mkBtn('Купить (СБП / Почта)','btn',()=>openPay(p.at(0),p.at(1))));
   document.getElementById('shopBox').appendChild(d);
 });
 if(!localStorage.getItem('c_id'))localStorage.setItem('c_id',Math.floor(100000+Math.random()*900000));
