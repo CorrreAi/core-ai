@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Core AI • Маркет-Студия</title>
+<style>
+  :root{--bg:#06070a;--s1:#0d0f14;--s2:#151821;--bd:rgba(255,255,255,.08);--bd2:rgba(255,255,255,.16);--txt:#f4f4f6;--mut:#8b90a0;--acc:#10b981;--glow:rgba(16,185,129,.22)}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+  body{background:var(--bg);color:var(--txt);height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  header{height:56px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd);background:rgba(6,7,10,.92);backdrop-filter:blur(16px);z-index:20}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+  .badge{font-size:10px;padding:3px 7px;border-radius:7px;background:rgba(16,185,129,.14);color:#34d399;border:1px solid rgba(16,185,129,.3);font-weight:800}
+  .epill{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:10px;background:var(--glow);border:1px solid rgba(16,185,129,.35);color:#34d399;font-size:12px;font-weight:800;cursor:pointer}
+  .view{display:none;flex:1;flex-direction:column;overflow-y:auto;padding:14px;gap:12px;animation:fade .3s ease}
+  .view.active{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .box{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:10px}
+  .lbl{font-size:12px;font-weight:700;color:var(--mut)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{padding:7px 11px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);color:var(--mut);font-size:12px;font-weight:700;cursor:pointer;transition:.18s}
+  .chip.active{border-color:var(--acc);color:#fff;background:var(--s2);box-shadow:0 0 12px var(--glow)}
+  .inp{width:100%;padding:11px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--bd2);color:#fff;font-size:13.5px;outline:none}
+  .inp:focus{border-color:var(--acc)}
+  .btn{width:100%;padding:12px;border-radius:12px;border:none;font-size:13.5px;font-weight:800;cursor:pointer;background:var(--acc);color:#04130d;display:flex;align-items:center;justify-content:center;gap:7px;transition:.18s}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.45}
+  .btn.soft{background:var(--s2);border:1px solid var(--bd2);color:#fff}
+  .res{background:var(--bg);border:1px solid var(--bd2);border-radius:14px;padding:12px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;display:none}
+  .res img{width:100%;border-radius:10px;margin-top:8px;display:block}
+  nav{height:60px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--bd);background:rgba(6,7,10,.96)}
+  .nitem{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:none;color:var(--mut);font-size:11px;font-weight:700;cursor:pointer}
+  .nitem.active{color:#34d399}
+  .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.76);backdrop-filter:blur(6px);z-index:50;align-items:flex-end;justify-content:center}
+  .ov.open{display:flex}
+  .sh{width:100%;max-width:480px;background:var(--s1);border-top:1px solid var(--bd2);border-radius:24px 24px 0 0;padding:18px 16px 26px;display:flex;flex-direction:column;gap:10px}
+  .toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:#181b24;border:1px solid var(--bd2);color:#fff;padding:9px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:90;display:none}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<header>
+  <div class="brand"><svg style="color:#34d399" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/></svg>Core AI <span class="badge">МАРКЕТ</span></div>
+  <div class="epill" onclick="go('shop')"><span id="tTag">FREE</span> • <span id="eVal">30</span> <svg style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div>
+</header>
+
+<div class="view active" id="v-photo">
+  <div class="box">
+    <div style="font-size:15px;font-weight:800">Студийное фото товара</div>
+    <div class="lbl">1. Площадка</div>
+    <div class="chips" id="mpChips">
+      <button class="chip active" onclick="setMp(this,'Wildberries')">Wildberries</button>
+      <button class="chip" onclick="setMp(this,'Ozon')">Ozon</button>
+      <button class="chip" onclick="setMp(this,'Яндекс Маркет')">Я.Маркет</button>
+      <button class="chip" onclick="setMp(this,'Авито')">Авито</button>
+    </div>
+    <div class="lbl">2. Стиль фона</div>
+    <div class="chips" id="stChips">
+      <button class="chip active" onclick="setSt(this,'studio')">Белая студия</button>
+      <button class="chip" onclick="setSt(this,'marble')">Тёмный мрамор</button>
+      <button class="chip" onclick="setSt(this,'home')">Уютный интерьер</button>
+      <button class="chip" onclick="setSt(this,'nature')">Природа / Дерево</button>
+      <button class="chip" onclick="setSt(this,'neon')">Неон / Кибер</button>
+      <button class="chip" onclick="setSt(this,'custom')">Другое</button>
+    </div>
+    <input class="inp" id="custSt" style="display:none" placeholder="Опишите свой фон (например: на песке у моря)...">
+    <div class="lbl">3. Что за товар?</div>
+    <input class="inp" id="prodName" placeholder="Например: чёрные беспроводные наушники в кейсе">
+    <button class="btn" id="btnP" onclick="genPhoto()">Сгенерировать фото (<span id="pCost">18</span> ⚡)</button>
+    <div class="res" id="resP"></div>
+  </div>
+</div>
+
+<div class="view" id="v-seo">
+  <div class="box">
+    <div style="font-size:15px;font-weight:800">SEO-описание и заголовок</div>
+    <input class="inp" id="seoProd" placeholder="Название и ключевые фишки товара...">
+    <button class="btn" id="btnS" onclick="genSeo()">Создать карточку (<span id="sCost">11</span> ⚡)</button>
+    <div class="res" id="resS"></div>
+  </div>
+  <div class="box">
+    <div style="font-size:15px;font-weight:800">Умный ответ на отзыв</div>
+    <textarea class="inp" id="revTxt" rows="3" placeholder="Вставьте отзыв покупателя (даже негативный)..."></textarea>
+    <button class="btn soft" id="btnR" onclick="genRev()">Написать ответ (<span id="rCost">6</span> ⚡)</button>
+    <div class="res" id="resR"></div>
+  </div>
+</div>
+
+<div class="view" id="v-shop"><div id="shopBox" style="display:flex;flex-direction:column;gap:12px"></div></div>
+
+<div class="view" id="v-acc">
+  <div class="box">
+    <div style="font-size:15px;font-weight:800">Активация промокода</div>
+    <input class="inp" id="pInp" placeholder="Введите код CORE-...">
+    <button class="btn" onclick="promo()">Активировать</button>
+  </div>
+  <div class="box">
+    <div style="font-size:15px;font-weight:800">Единая сеть Core AI</div>
+    <p style="font-size:13px;color:var(--mut);line-height:1.45">Ваш баланс энергии и тариф работают во всех сервисах экосистемы Core AI.</p>
+    <button class="btn soft" onclick="location.href='index.html'">Открыть основной чат Core AI V1</button>
+  </div>
+  <div style="text-align:center;font-size:11.5px;color:var(--mut);padding:6px">Core AI: Маркет-Студия • Версия 1.0</div>
+</div>
+
+<nav>
+  <button class="nitem active" id="n-photo" onclick="go('photo')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Фото товара</button>
+  <button class="nitem" id="n-seo" onclick="go('seo')"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>SEO / Отзывы</button>
+  <button class="nitem" id="n-shop" onclick="go('shop')"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/></svg>Тарифы</button>
+  <button class="nitem" id="n-acc" onclick="go('acc')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.2 4.2l1.4 1.4m12.8 12.8l1.4 1.4M1 12h2m18 0h2"/></svg>Кабинет</button>
+</nav>
+
+<div class="ov" id="payMod" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="sh">
+    <div style="font-size:16px;font-weight:800" id="payT">Оформление тарифа</div>
+    <p style="font-size:13px;color:var(--mut);line-height:1.5">1. Напишите на рабочую почту <b>coreai@inbox.ru</b>.<br>2. В ответ мы вышлем реквизиты СБП и сразу после оплаты пришлём промокод <b>CORE-...</b>.<br>3. Введите код во вкладке «Кабинет» — баланс обновится мгновенно.</p>
+    <button class="btn" id="payGo">Написать на coreai@inbox.ru</button>
+    <button class="btn soft" onclick="document.getElementById('payMod').classList.remove('open')">Закрыть</button>
+  </div>
+</div>
+<script>
+const KEY = 'sk-P1wGLyjLjQ6ut7Qn-vc6qklJM48ytmwD';
+const URL = 'https://routerai.ru' + '/api/v1';
+const MAIL = 'coreai@inbox.ru';
+
+const TIERS = {
+  free:{n:'FREE',b:6,p:11,ph:18}, light:{n:'LIGHT',b:5,p:10,ph:15}, std:{n:'STD',b:5,p:9,ph:14},
+  persona:{n:'PERSONA',b:4,p:8,ph:12}, creator:{n:'CREATOR',b:3,p:6,ph:11}, studio:{n:'STUDIO',b:3,p:5,ph:11},
+  vip:{n:'VIP',b:2,p:4,ph:12}, founder:{n:'FOUNDER',b:1,p:3,ph:11}
+};
+
+const STYLES = {
+  studio: 'clean pure white studio cyclorama background, soft commercial product lighting, crisp shadows, e-commerce catalog shot',
+  marble: 'luxury dark black marble podium, dramatic warm rim lighting, sleek high-end commercial product photography',
+  home:   'cozy modern Scandinavian interior table, warm morning sunlight through window, soft bokeh background, lifestyle product photo',
+  nature: 'natural raw wood surface, green moss and soft sunlight leaves shadow, organic eco product photography',
+  neon:   'futuristic dark obsidian podium with subtle emerald and cyan neon rim light, high-tech commercial product shot'
+};
+
+const PACKS = [
+  ['Селлер Pro (1 400 ⚡)','549 ₽','До 127 студийных фото товаров или 280 SEO-описаний + скидка на генерации.'],
+  ['Креатор (750 ⚡)','349 ₽','Оптимально для запуска магазина: 68 фото товаров + авто-улучшение промптов.'],
+  ['Персона (420 ⚡)','229 ₽','35 студийных кадров товара + снижение стоимости всех запросов.'],
+  ['Стандарт (190 ⚡)','119 ₽','Хватит на полную упаковку 5–7 карточек товаров с фото и текстами.'],
+  ['Лайт Старт (70 ⚡)','50 ₽','Стартовый пакет для теста на своих товарах.']
+];
+
+let en=+(localStorage.getItem('c_en')??30), tr=localStorage.getItem('c_tier')||'free', mp='Wildberries', st='studio';
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2500);}
+function ui(){
+  const t=TIERS[tr]||TIERS.free;
+  document.getElementById('eVal').textContent=en; document.getElementById('tTag').textContent=t.n;
+  document.getElementById('pCost').textContent=t.ph; document.getElementById('sCost').textContent=t.p; document.getElementById('rCost').textContent=t.b;
+}
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('.nitem').forEach(b=>b.classList.remove('active'));document.getElementById('v-'+id).classList.add('active');document.getElementById('n-'+id).classList.add('active');}
+function setMp(el,v){mp=v;document.querySelectorAll('#mpChips .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');}
+function setSt(el,v){
+  st=v;document.querySelectorAll('#stChips .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');
+  document.getElementById('custSt').style.display=(v==='custom')?'block':'none';
+}
+
+async function callAI(model,messages,temp=0.7){
+  const r=await fetch(URL+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify({model,messages,temperature:temp})});
+  const d=await r.json();if(!r.ok)throw new Error(d?.error?.message||'Ошибка API');return d.choices?.at(0)?.message?.content||'';
+}
+
+async function genPhoto(){
+  const prod=document.getElementById('prodName').value.trim(), t=TIERS[tr]||TIERS.free, box=document.getElementById('resP'), btn=document.getElementById('btnP');
+  if(!prod)return toast('Введите название товара');
+  if(en<t.ph)return toast('Недостаточно энергии: нужно '+t.ph+' ⚡');
+  const bg=(st==='custom')?(document.getElementById('custSt').value.trim()||'commercial studio background'):STYLES[st];
+  btn.disabled=1; box.style.display='block'; box.textContent='Создаём студийный кадр FLUX 3.1...';
+  try{
+    const enPrompt=await callAI('openai/gpt-6-luna',[{role:'user',content:'Write a concise English FLUX image prompt for commercial product photography. Product: '+prod+'. Background/Style: '+bg+'. Add 8k, photorealistic, sharp focus, no text/watermarks. Output prompt only.'}],0.6);
+    const r=await fetch(URL+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+KEY},body:JSON.stringify({model:'black-forest-labs/flux-3-1-image',messages:[{role:'user',content:enPrompt}],modalities:['image','text']})});
+    const d=await r.json();const m=d.choices?.at(0)?.message;if(!m)throw new Error('Запрос отклонён фильтром безопасности');
+    const u=m.images?.at(0)?.image_url?.url||m.images?.at(0)?.url||'';if(!u)throw new Error('Фото не получено');
+    en-=t.ph;localStorage.setItem('c_en',en);ui();
+    box.textContent='Готово ('+mp+'):'; const im=new Image();im.src=u;box.appendChild(im);
+  }catch(e){box.textContent=e.message;}btn.disabled=0;
+}
+
+async function genSeo(){
+  const prod=document.getElementById('seoProd').value.trim(), t=TIERS[tr]||TIERS.free, box=document.getElementById('resS'), btn=document.getElementById('btnS');
+  if(!prod)return toast('Опишите товар');
+  if(en<t.p)return toast('Нужно '+t.p+' ⚡');
+  btn.disabled=1; box.style.display='block'; box.textContent='Пишем продающую карточку...';
+  try{
+    const rep=await callAI('anthropic/claude-sonnet-5.5',[{role:'user',content:'Ты эксперт по маркетплейсу '+mp+'. Напиши для товара "'+prod+'": 1) SEO-заголовок, 2) 5 продающих буллитов преимуществ, 3) Продающее описание с ключевыми словами. Без лишней воды.'}],0.7);
+    en-=t.p;localStorage.setItem('c_en',en);ui();box.textContent=rep;
+  }catch(e){box.textContent=e.message;}btn.disabled=0;
+}
+
+async function genRev(){
+  const rev=document.getElementById('revTxt').value.trim(), t=TIERS[tr]||TIERS.free, box=document.getElementById('resR'), btn=document.getElementById('btnR');
+  if(!rev)return toast('Вставьте текст отзыва');
+  if(en<t.b)return toast('Нужно '+t.b+' ⚡');
+  btn.disabled=1; box.style.display='block'; box.textContent='Формируем ответ бренда...';
+  try{
+    const rep=await callAI('openai/gpt-6-luna',[{role:'user',content:'Напиши вежливый, живой и профессиональный ответ от лица магазина на '+mp+' на этот отзыв покупателя: "'+rev+'"'}],0.7);
+    en-=t.b;localStorage.setItem('c_en',en);ui();box.textContent=rep;
+  }catch(e){box.textContent=e.message;}btn.disabled=0;
+}
+
+function promo(){
+  const c=document.getElementById('pInp').value.trim().toUpperCase();if(!c.startsWith('CORE-'))return toast('Неверный код');
+  const u=JSON.parse(localStorage.getItem('c_u')||'null')||new Array();if(u.includes(c))return toast('Код уже активирован');
+  const v=c.split('-').at(1), bm={LIGHT:70,STD:190,PERSONA:420,CREATOR:750,STUDIO:1400,VIP:2500,FOUNDER:6500};
+  if(bm[v]){tr=v.toLowerCase();localStorage.setItem('c_tier',tr);en+=bm[v];}
+  else if(!isNaN(parseInt(v)))en+=parseInt(v);
+  else return toast('Неизвестный код');
+  u.push(c);localStorage.setItem('c_u',JSON.stringify(u));localStorage.setItem('c_en',en);document.getElementById('pInp').value='';ui();toast('Промокод активирован!');
+}
+
+function openPay(name,price){
+  document.getElementById('payT').textContent=name+' ('+price+')';
+  document.getElementById('payGo').onclick=()=>{navigator.clipboard?.writeText(MAIL);toast('Почта '+MAIL+' скопирована');location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Core AI Маркет: '+name);};
+  document.getElementById('payMod').classList.add('open');
+}
+
+PACKS.forEach(p=>{
+  const d=document.createElement('div');d.className='box';
+  const top=document.createElement('div');top.style.cssText='display:flex;justify-content:space-between;font-weight:800';
+  const s1=document.createElement('span');s1.textContent=p.at(0);const s2=document.createElement('span');s2.style.color='#34d399';s2.textContent=p.at(1);top.append(s1,s2);
+  const desc=document.createElement('p');desc.style.cssText='font-size:13px;color:var(--mut)';desc.textContent=p.at(2);
+  const b=document.createElement('button');b.className='btn';b.textContent='Купить (СБП / Почта)';b.onclick=()=>openPay(p.at(0),p.at(1));
+  d.append(top,desc,b);document.getElementById('shopBox').appendChild(d);
+});
+ui();
+</script>
+</body>
+</html>
