@@ -56,6 +56,14 @@
   .dpan{width:270px;height:100%;background:var(--s1);border-right:1px solid var(--bd2);padding:16px;display:flex;flex-direction:column;gap:12px}
   .hitem{padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--bd);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
   .toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:#181b24;border:1px solid var(--bd2);color:#fff;padding:9px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:90;display:none}
+  body::before{content:"";position:fixed;top:-20%;left:50%;transform:translateX(-50%);width:340px;height:340px;background:radial-gradient(circle,rgba(16,185,129,.14),transparent 70%);pointer-events:none;z-index:0;animation:breathe 6s infinite ease-in-out}
+  @keyframes breathe{0%,100%{opacity:.5;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.18)}}
+  .view.active{animation:fade .38s cubic-bezier(.16,1,.3,1)}
+  .msg{animation:pop .38s cubic-bezier(.16,1,.3,1)}
+  .msg.b:last-child{border-color:rgba(16,185,129,.35);box-shadow:0 4px 20px rgba(16,185,129,.08)}
+  .sh{animation:slideUp .35s cubic-bezier(.16,1,.3,1)}
+  @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .sbtn:not(:disabled){box-shadow:0 0 16px rgba(16,185,129,.35)}
 </style>
 </head>
 <body>
